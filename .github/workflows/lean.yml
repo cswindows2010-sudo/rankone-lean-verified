@@ -1,0 +1,49 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p verification
+          curl --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none 2>&1 | tee verification/elan-install.log
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version 2>&1 | tee verification/lean-version.log
+      - name: Fetch matching Mathlib and its build cache
+        run: |
+          set -euo pipefail
+          if [[ ! -f lake-manifest.json ]]; then
+            lake update 2>&1 | tee verification/lake-update.log
+          fi
+          lake exe cache get 2>&1 | tee verification/mathlib-cache.log
+      - name: Run lake build and check theorem axioms
+        run: bash verify.sh
+      - name: Preserve logs and resolved dependency versions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            verification/
+            lake-manifest.json
+            lean-toolchain
+          if-no-files-found: warn
