@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! 附录 A 第二步。证明实方阵左极分解中正交因子的存在，包括奇异块。
+/-! 附录 A 第 1 步 (b)。证明实方阵左极分解中正交因子的存在，包括奇异块。
 在正平方根的像空间上先定义一个等距映射，再把它延拓到整个空间。 -/
 noncomputable section
 open Matrix
@@ -81,7 +81,7 @@ theorem equal_gram (A B : M n) (h : A.conjTranspose*A = B.conjTranspose*B) :
     rw [lin_mul, hU]
     exact hL x
 
-/-- 附录 A，第二步的左极分解。任一实方阵 Y 写成 (YYᵀ) 的正平方根乘一个正交矩阵。 -/
+/-- 附录 A 第 1 步 (b)的左极分解。任一实方阵 Y 写成 (YYᵀ) 的正平方根乘一个正交矩阵。 -/
 theorem left_polar (Y : M n) :
     ∃ Q : M n, Q.transpose * Q = 1 ∧
       Y = CFC.sqrt (Y * Y.transpose) * Q ∧ (CFC.sqrt (Y * Y.transpose)).PosSemidef := by

@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! 附录 A 第二步使用的 Frobenius 范数和特征值估计。 -/
+/-! 附录 A 第 1 步 (b)使用的 Frobenius 范数和特征值估计。 -/
 noncomputable section
 open Matrix
 open scoped Matrix MatrixOrder BigOperators
@@ -10,7 +10,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 def frobSq (A : Matrix ι ι ℝ) : ℝ := ∑ i, ∑ j, (A i j)^2
 
-/-- 附录 A，第二步。若 P 半正定、I−P² 半正定，则 I−P 与 P−P² 都半正定。 -/
+/-- 附录 A 第 1 步 (b)。若 P 半正定、I−P² 半正定，则 I−P 与 P−P² 都半正定。 -/
 theorem psd_contraction (P : Matrix ι ι ℝ) (hP : P.PosSemidef)
     (hgap : (1-P^2).PosSemidef) : (1-P).PosSemidef ∧ (P-P^2).PosSemidef := by
   let U : Matrix ι ι ℝ := hP.isHermitian.eigenvectorUnitary
@@ -60,7 +60,7 @@ theorem psd_contraction (P : Matrix ι ι ℝ) (hP : P.PosSemidef)
     change 0 ≤ e i - (e i)^2
     nlinarith only [mul_nonneg (eb i).1 (sub_nonneg.mpr (eb i).2)]
 
-/-- 附录 A，第二步。对真实正交矩阵 V，有 ‖V−I‖²_F=2tr(I−V)。 -/
+/-- 附录 A 第 1 步 (b)。对真实正交矩阵 V，有 ‖V−I‖²_F=2tr(I−V)。 -/
 theorem orthogonal_frob_identity (V : Matrix ι ι ℝ) (hV : V * V.transpose = 1) :
     frobSq (V-1) = 2*Matrix.trace (1-V) := by
   classical
@@ -74,7 +74,7 @@ theorem orthogonal_frob_identity (V : Matrix ι ι ℝ) (hV : V * V.transpose = 
   simp [Matrix.trace, Matrix.diag, Finset.mul_sum]
   ring_nf <;> simp [Finset.sum_mul]
 
-/-- 附录 A，第二步。实对称半正定矩阵的 Frobenius 范数不超过迹。 -/
+/-- 附录 A 第 1 步 (b)。实对称半正定矩阵的 Frobenius 范数不超过迹。 -/
 theorem psd_frob_le_trace (A : Matrix ι ι ℝ) (hA : A.PosSemidef) :
     Real.sqrt (frobSq A) ≤ A.trace := by
   let Z := CFC.sqrt A
@@ -101,7 +101,7 @@ theorem psd_frob_le_trace (A : Matrix ι ι ℝ) (hA : A.PosSemidef) :
       intro i _
       rw [Finset.mul_sum] <;> rfl
 
-/-- 附录 A，第二步。对 [0,1] 中全部块特征值，两个 Frobenius 误差由同一非对角能量控制。 -/
+/-- 附录 A 第 1 步 (b)。对 [0,1] 中全部块特征值，两个 Frobenius 误差由同一非对角能量控制。 -/
 theorem eigenvalue_budget (e : ι → ℝ) (he : ∀ i, e i ∈ Set.Icc (0:ℝ) 1) :
     Real.sqrt (∑ i : ι, (1-e i)^2) ≤ (∑ i : ι, (1-(e i)^2)) ∧
     2*(∑ i : ι, (1-e i)) ≤ 2*(∑ i : ι, (1-(e i)^2)) := by
@@ -129,7 +129,7 @@ def block (V : Matrix (ι×κ) (ι×κ) ℝ) (i j : ι) : Matrix κ κ ℝ :=
 def offEnergy (V : Matrix (ι×κ) (ι×κ) ℝ) : ℝ :=
   ∑ i, ∑ j ∈ Finset.univ.erase i, frobSq (block V i j)
 
-/-- 附录 A，第二步。以全部非对角块的平方和 κ² 同时控制 R_d 的范数和 R 的范数平方。 -/
+/-- 附录 A 第 1 步 (b)。以全部非对角块的平方和 κ² 同时控制 R_d 的范数和 R 的范数平方。 -/
 theorem block_remainder_bounds (V : Matrix (ι×κ) (ι×κ) ℝ) (hV : V*V.transpose=1)
     (hs : ∀ i, (block V i i).PosSemidef) :
     Real.sqrt (∑ i, frobSq (block V i i-1)) ≤ offEnergy V ∧

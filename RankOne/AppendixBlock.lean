@@ -1,6 +1,6 @@
 import RankOne.GradientBlock
 
-/-! 附录 A 第四步的逐块计算。大矩阵与 §5 共用同一坐标和目标函数。 -/
+/-! 附录 A 第 2 步的逐块计算。大矩阵与 §4.1 共用同一坐标和目标函数。 -/
 namespace RankOne.AppendixBlock
 
 open scoped BigOperators Matrix
@@ -9,7 +9,7 @@ open Matrix
 noncomputable section
 variable {n : ℕ}
 
-/-- 附录 A 第四步。计算两端为对角阵的二次迹项，得到各个条目平方的加权和。 -/
+/-- 附录 A 第 2 步。计算两端为对角阵的二次迹项，得到各个条目平方的加权和。 -/
 private theorem trace_entries {ι : Type*} [Fintype ι] [DecidableEq ι]
     (h k : ι → ℝ) (Y : Forms.Mat ι) :
     (diagonal h * Y * diagonal k * Y.transpose).trace =
@@ -23,7 +23,7 @@ private theorem trace_entries {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.transpose_apply]
   ring
 
-/-- 附录 A 第四步。单个三阶块的迹贡献分解为两个常数项和块内模板项。 -/
+/-- 附录 A 第 2 步。单个三阶块的迹贡献分解为两个常数项和块内模板项。 -/
 theorem trace_one_block (q : MatrixBridge.O3) (z u : ℝ) :
     (∑ p : Fin 3, ∑ r : Fin 3,
       (z + (p.val : ℝ) * u) * (-z + (r.val : ℝ)) * (q.1 p r)^2) =
@@ -38,7 +38,7 @@ theorem trace_one_block (q : MatrixBridge.O3) (z u : ℝ) :
   linear_combination (-z^2) * h₀ + (-z^2 - z*u) * h₁ +
     (-z^2 - 2*z*u) * h₂ + z * k₁ + (2*z) * k₂
 
-/-- 附录 A 第四步。在 §5 的 H、K 上评价实际块对角矩阵的完整迹项。 -/
+/-- 附录 A 第 2 步。在 §4.1 的 H、K 上评价实际块对角矩阵的完整迹项。 -/
 theorem packed_trace (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3) :
     (Spectrum.H t u T * pack Q * Spectrum.K t T * (pack Q).transpose).trace =
       ∑ i, (-3*(T*t i)^2 + 3*(T*t i)*(1-u i) +
@@ -58,7 +58,7 @@ theorem packed_trace (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge
     simp [pack, Ne.symm hji]
   · simp
 
-/-- 附录 A 第四步。按第 §5 节定义的 a、b 逐块展开一次项。 -/
+/-- 附录 A 第 2 步。按§4.1 定义的 a、b 逐块展开一次项。 -/
 theorem packed_linear (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3) :
     2 * (Spectrum.a t u T ⬝ᵥ ((pack Q).mulVec (Spectrum.b u))) =
       ∑ i, 2 * (2 + 3 / T^2 * ∑ j ∈ Finset.univ.erase i, u j/(t i-t j)^2) *
@@ -69,7 +69,7 @@ theorem packed_linear (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridg
   simp [Spectrum.a, packed_mulVec, Fin.sum_univ_succ]
   <;> ring
 
-/-- 附录 A 第四步。一次项的 T⁻² 修正按无序点对重排后，两端的首项相加。 -/
+/-- 附录 A 第 2 步。一次项的 T⁻² 修正按无序点对重排后，两端的首项相加。 -/
 private theorem packed_linear_pairs (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3) :
     2 * (Spectrum.a t u T ⬝ᵥ ((pack Q).mulVec (Spectrum.b u))) =
       (∑ i, 4 * u i * (Q i).1 0 0) +
@@ -106,7 +106,7 @@ private theorem packed_linear_pairs (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n �
   rw [packed_linear]
   simp only [hi, Finset.sum_add_distrib, ← Finset.mul_sum, hp]
 
-/-- 附录 A 第四步。直接计算 C_T 中两个与 Q 无关的迹。 -/
+/-- 附录 A 第 2 步。直接计算 C_T 中两个与 Q 无关的迹。 -/
 private theorem offset_entries (t u : Fin n → ℝ) (T : ℝ) :
     MatrixBridge.offset u t T =
       (∑ i, (-3*(T*t i)^2 + 3*(T*t i)*(1-u i))) -
@@ -138,7 +138,7 @@ private theorem offset_entries (t u : Fin n → ℝ) (T : ℝ) :
   intro i _
   ring
 
-/-- 附录 A 第四步，式 value。在同一实际块矩阵上，原目标扣除 M⁽⁰⁾/T² 后严格等于 C_T+Φ_T。 -/
+/-- 附录 A 第 2 步，式 (A.7)。在同一实际块矩阵上，原目标扣除 M⁽⁰⁾/T² 后严格等于 C_T+Ψ_T。 -/
 theorem block_value (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3) :
     Forms.formOne (Spectrum.H t u T) (Spectrum.K t T)
       (Spectrum.a t u T) (Spectrum.b u) (pack Q) - M₀ t u Q / T^2 =

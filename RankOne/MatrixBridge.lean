@@ -3,7 +3,7 @@ import RankOne.Spectrum
 import RankOne.Template
 import RankOne.Forms
 
-/-! §5 命题 5 的矩阵实例。给定命题 4 的精确界后，将 §4 的三阶正交矩阵模板
+/-! §4.5 命题 4.3 的矩阵实例。给定命题 4.2 的精确界后，将 §4.3 的三阶正交矩阵模板
 代入立方体舍入定理。连续问题的最优值用下确界表示。 -/
 
 namespace RankOne.MatrixBridge
@@ -55,16 +55,16 @@ theorem signOpt_least (J : Fin n → Fin n → ℝ) : IsLeast (signValues J) (si
   · intro e he
     exact Finset.min'_le _ e ((mem_signSet J e).mpr he)
 
-/-- §5，式 (5.2)。块对角正交问题的最优值，每个块是真正的三阶正交矩阵。 -/
+/-- §4，式 (4.12)。块对角正交问题的最优值，每个块是真正的三阶正交矩阵。 -/
 noncomputable def blockOpt (u t : Fin n → ℝ) (T : ℝ) : ℝ :=
   sInf (Set.range (blockObjective u t T (fun q : O3 => Template.v q.1) (fun q => Template.phi q.1)))
 
-/-- §5，式 (5.1)。原问题在全部正交矩阵上的最优值。 -/
+/-- §4.1，式 (4.1)。原问题在全部正交矩阵上的最优值。 -/
 noncomputable def matrixOpt (u t : Fin n → ℝ) (T : ℝ) : ℝ :=
   sInf (Set.range (fun Y : {M : Matrix (Fin n × Fin 3) (Fin n × Fin 3) ℝ // M.transpose * M = 1} =>
     Forms.formOne (Spectrum.H t u T) (Spectrum.K t T) (Spectrum.a t u T) (Spectrum.b u) Y.1))
 
-/-- §5，式 (5.3)。C_T 使用原式的 D、A、B、迹和无序点对求和。 -/
+/-- §4，式 (4.13)。C_T 使用原式的 D、A、B、迹和无序点对求和。 -/
 noncomputable def offset (u t : Fin n → ℝ) (T : ℝ) : ℝ :=
   let D := Matrix.diagonal (fun p : Fin n × Fin 3 => t p.1)
   let A := Matrix.diagonal (fun p : Fin n × Fin 3 => u p.1 * (p.2.val : ℝ))
@@ -73,7 +73,7 @@ noncomputable def offset (u t : Fin n → ℝ) (T : ℝ) : ℝ :=
     (1 / T ^ 2) * ∑ i, ∑ j, if i < j then
       (4 * (u i ^ 2 + u j ^ 2) + (9/2) * u i * u j) / (t i - t j) ^ 2 else 0
 
-/-- §5，命题 5。对原文矩阵和全体符号配置，只以命题 4 的逼近界作为先前命题输入。 -/
+/-- §4.5，命题 4.3。对原文矩阵和全体符号配置，只以命题 4.2 的逼近界作为先前命题输入。 -/
 theorem matrixProposition5 (u t : Fin n → ℝ) (L T : ℝ)
     (hL : 16 ≤ L) (hn : 3 * (n : ℝ) ≤ L) (hT : L ^ 20 ≤ T)
     (hu : ∀ i, 0 < u i) (huL : ∀ i, u i ≤ L)

@@ -16,14 +16,14 @@ private inductive Repr (D : ℤ) : (ℝ → ℝ → ℝ) → Prop
       Repr D (fun x y => c * x ^ a * y ^ b)
   | add {f g : ℝ → ℝ → ℝ} : Repr D f → Repr D g → Repr D (fun x y => f x y + g x y)
 
-/-- §3.2，引理 1。增大次数上界仍然覆盖同一多项式。 -/
+/-- §3.2，引理 3.1。增大次数上界仍然覆盖同一多项式。 -/
 private theorem widen {D E : ℤ} {f} (hf : Repr D f) (h : D ≤ E) : Repr E f := by
   induction hf with
   | zero => exact Repr.zero
   | term a b c hdeg => exact Repr.term a b c (hdeg.trans h)
   | add _ _ ih ig => exact Repr.add ih ig
 
-/-- §3.2，引理 1。乘以单项式时，总次数上界增加两个指数之和。 -/
+/-- §3.2，引理 3.1。乘以单项式时，总次数上界增加两个指数之和。 -/
 private theorem shift {D : ℤ} {f} (hf : Repr D f) (a b : ℕ) (c : ℝ) :
     Repr (D + a + b) (fun x y => f x y * (c * x^a * y^b)) := by
   induction hf with
@@ -36,7 +36,7 @@ private theorem shift {D : ℤ} {f} (hf : Repr D f) (a b : ℕ) (c : ℝ) :
     ring
   | add _ _ ih ig => simpa only [add_mul] using Repr.add ih ig
 
-/-- §3.2，引理 1。两个二元多项式的乘积次数至多为两个界之和。 -/
+/-- §3.2，引理 3.1。两个二元多项式的乘积次数至多为两个界之和。 -/
 private theorem multiply {D E : ℤ} {f g} (hf : Repr D f) (hg : Repr E g) :
     Repr (D+E) (fun x y => f x y * g x y) := by
   induction hg with
@@ -44,16 +44,16 @@ private theorem multiply {D E : ℤ} {f g} (hf : Repr D f) (hg : Repr E g) :
   | term a b c h => exact widen (shift hf a b c) (by omega)
   | add _ _ ih ig => simpa only [mul_add] using Repr.add ih ig
 
-/-- §3.2，引理 1。差商在对角线上定义为导数。 -/
+/-- §3.2，引理 3.1。差商在对角线上定义为导数。 -/
 private def dd (p : Polynomial ℝ) (x y : ℝ) : ℝ :=
   if x = y then p.derivative.eval x else (p.eval x - p.eval y) / (x-y)
 
-/-- §3.2，引理 1。Horner 的加常数步骤保持差商。 -/
+/-- §3.2，引理 3.1。Horner 的加常数步骤保持差商。 -/
 private theorem dd_add_constant (p : Polynomial ℝ) (c : ℝ) : dd (p+C c) = dd p := by
   funext x y
   by_cases h : x = y <;> simp [dd, h, derivative_add] <;> ring
 
-/-- §3.2，引理 1。Horner 的乘 X 步骤把差商改为 p(x)+y·p[x,y]。 -/
+/-- §3.2，引理 3.1。Horner 的乘 X 步骤把差商改为 p(x)+y·p[x,y]。 -/
 private theorem dd_mul_variable (p : Polynomial ℝ) :
     dd (p * X) = fun x y => p.eval x + dd p x y * y := by
   funext x y
@@ -65,7 +65,7 @@ private theorem dd_mul_variable (p : Polynomial ℝ) :
     <;> field_simp [sub_ne_zero.mpr h]
     <;> ring
 
-/-- §3.2，引理 1。以二元函数表示 p(x) 和 p[x,y]，各自的总次数至多为 deg(p) 和 deg(p)−1。 -/
+/-- §3.2，引理 3.1。以二元函数表示 p(x) 和 p[x,y]，各自的总次数至多为 deg(p) 和 deg(p)−1。 -/
 private theorem degree_bounds (p : Polynomial ℝ) :
     Repr p.natDegree (fun x _ => p.eval x) ∧ Repr ((p.natDegree : ℤ)-1) (dd p) := by
   apply Polynomial.recOnHorner
@@ -95,7 +95,7 @@ private theorem degree_bounds (p : Polynomial ℝ) :
         simpa using multiply ih.2 hy
       exact Repr.add ih.1 ht
 
-/-- §3.2，引理 1。总次数至多 2k−2 的任一二元多项式的加权双重求和为零。 -/
+/-- §3.2，引理 3.1。总次数至多 2k−2 的任一二元多项式的加权双重求和为零。 -/
 private theorem weighted_zero (k : ℕ) {D : ℤ} {f} (hf : Repr D f)
     (hD : D+2 ≤ 2*(k : ℤ)) :
     (∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range (k+1), d k i * d k j * f i j) = 0 := by
@@ -115,7 +115,7 @@ private theorem weighted_zero (k : ℕ) {D : ℤ} {f} (hf : Repr D f)
       _ = 0 := by rw [hv, mul_zero]
   | add _ _ ih ig => simp only [mul_add, Finset.sum_add_distrib, ih, ig, add_zero]
 
-/-- §3.2，引理 1。插值多项式的差商平方双重求和为零，包括全部对角导数项。 -/
+/-- §3.2，引理 3.1。插值多项式的差商平方双重求和为零，包括全部对角导数项。 -/
 theorem doubleSumZero (k : ℕ) (p : Polynomial ℝ) (hdeg : p.natDegree ≤ k) :
     (∑ i : Fin (k+1), ∑ j : Fin (k+1),
       d k i.val * d k j.val *
@@ -145,13 +145,13 @@ theorem doubleSumZero (k : ℕ) (p : Polynomial ℝ) (hdeg : p.natDegree ≤ k) 
       Fin.sum_univ_eq_sum_range (fun i => ∑ j ∈ Finset.range (k+1), F i j) _
     _ = 0 := hsum
 
-/-- §3.2，引理 1。对原文的节点、符号与次数界，给出平方和恒等式。 -/
+/-- §3.2，引理 3.1。对原文的节点、符号与次数界，给出平方和恒等式。 -/
 theorem sos_identity (k : ℕ) (z : Fin (k+1) → Bool) (p : Polynomial ℝ)
     (hdeg : p.natDegree ≤ k) (hp : ∀ i : Fin (k+1), p.eval (i.val : ℝ) = (signZ (z i) : ℝ)) :
     lambda k z = (1/4 : ℝ) * ∑ i : Fin (k+1), d k i.val ^ 2 * (p.derivative.eval (i.val : ℝ))^2 :=
   sos_of_double_sum k z p hp (doubleSumZero k p hdeg)
 
-/-- §3.2，引理 1。符号不全相同时，Λ 至少为 1/(k!)²。 -/
+/-- §3.2，引理 3.1。符号不全相同时，Λ 至少为 1/(k!)²。 -/
 theorem nonconstant_gap (k : ℕ) (z : Fin (k+1) → Bool) (hn : ¬∃ b : Bool, ∀ i, z i = b) :
     1/(k.factorial : ℝ)^2 ≤ lambda k z := by
   obtain ⟨p, ⟨hd, hp⟩, _⟩ := interpolation_existsUnique k z

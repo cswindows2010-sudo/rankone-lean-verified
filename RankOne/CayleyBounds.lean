@@ -1,6 +1,6 @@
 import RankOne.Appendix
 
-/-! 附录 A 第三步。由正交性和 Cayley 恒等式直接控制 Frobenius 范数。 -/
+/-! 附录 A 第 1 步 (c)。由正交性和 Cayley 恒等式直接控制 Frobenius 范数。 -/
 namespace RankOne.CayleyBounds
 
 open Matrix
@@ -8,7 +8,7 @@ open scoped BigOperators Matrix Matrix.Norms.Frobenius
 noncomputable section
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- 附录 A 第三步。右乘正交矩阵保持 Frobenius 范数。 -/
+/-- 附录 A 第 1 步 (c)。右乘正交矩阵保持 Frobenius 范数。 -/
 theorem frobenius_mul_orthogonal (A V : Matrix ι ι ℝ) (hV : Vᵀ*V=1) :
     ‖A*V‖ = ‖A‖ := by
   have hrow : V*Vᵀ=1 := mul_eq_one_comm.mp hV
@@ -21,11 +21,11 @@ theorem frobenius_mul_orthogonal (A V : Matrix ι ι ℝ) (hV : Vᵀ*V=1) :
   rw [Matrix.frobenius_norm_def, Matrix.frobenius_norm_def]
   simp only [Real.rpow_two, Real.norm_eq_abs, sq_abs, diag, gram]
 
-/-- 附录 A 第三步。给定斜对称 S，按原式构造 V 并令 R=V−I。 -/
+/-- 附录 A 第 1 步 (c)。给定斜对称 S，按原式构造 V 并令 R=V−I。 -/
 def rotation (S : Matrix ι ι ℝ) : Matrix ι ι ℝ :=
   (1+(1/2:ℝ) • S)*(1-(1/2:ℝ) • S)⁻¹
 
-/-- 附录 A 第三步。原文的 Cayley 增量满足 ‖R‖F≤ρ 及 ‖R−S‖F≤ρ²/2。 -/
+/-- 附录 A 第 1 步 (c)。原文的 Cayley 增量满足 ‖R‖F≤ρ 及 ‖R−S‖F≤ρ²/2。 -/
 theorem cayley_norm_bounds (S : Matrix ι ι ℝ) (hS : Sᵀ = -S) (ρ : ℝ) (hρ : ‖S‖ ≤ ρ) :
     ‖rotation S - 1‖ ≤ ρ ∧ ‖(rotation S - 1) - S‖ ≤ ρ^2/2 := by
   let X := (1/2:ℝ) • S
@@ -65,7 +65,7 @@ theorem cayley_norm_bounds (S : Matrix ι ι ℝ) (hS : Sᵀ = -S) (ρ : ℝ) (h
     (mul_le_mul hρ (hR.trans hρ) (norm_nonneg R) ((norm_nonneg S).trans hρ))
   nlinarith only [hmul]
 
-/-- 附录 A 第三步。代入 ρ=L⁶/T²，原文两项可行扰动损失的和不超过 L¹⁸/T³。 -/
+/-- 附录 A 第 1 步 (c)。代入 ρ=L⁶/T²，原文两项可行扰动损失的和不超过 L¹⁸/T³。 -/
 theorem upper_budget (L T : ℝ) (hL : 16 ≤ L) (hT : L^20 ≤ T) :
     (1/2)*L^2*T^2*(L^6/T^2)^4 + 2*L^4*T*(L^6/T^2)^2 ≤ L^18/T^3 := by
   have hL1 : 1 ≤ L := by linarith
@@ -89,7 +89,7 @@ theorem upper_budget (L T : ℝ) (hL : 16 ≤ L) (hT : L^20 ≤ T) :
     _ = ((L^26/T^3)/2 + 2*L^16)/T^3 := by field_simp [ne_of_gt hTp] <;> ring
     _ ≤ _ := div_le_div_of_nonneg_right (by nlinarith only [hfirst,hsecond]) (by positivity)
 
-/-- 附录 A 第三步。由关键恒等式、对角块与惩罚的原始大小界推出 f_T(VQ) 的比较上界。 -/
+/-- 附录 A 第 1 步 (c)。由关键恒等式、对角块与惩罚的原始大小界推出 f_T(VQ) 的比较上界。 -/
 theorem upper_from_key_identity (L T fVQ fQ M P ω Rnorm Dnorm : ℝ)
     (hL : 16 ≤ L) (hT : L^20 ≤ T) (hR0 : 0 ≤ Rnorm)
     (hR : Rnorm ≤ L^6/T^2) (hD : Dnorm ≤ (L^6/T^2)^2/2)
@@ -127,7 +127,7 @@ theorem sum_sq (A : Matrix ι ι ℝ) : (∑ i, ∑ j, (A i j)^2) = ‖A‖^2 :=
   simp only [Real.rpow_two, Real.norm_eq_abs, sq_abs, ← Real.sqrt_eq_rpow]
   exact (Real.sq_sqrt (Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => sq_nonneg (A i j))).symm
 
-/-- 附录 A 第三步。保留对角块至多保留原有的 Frobenius 范数。 -/
+/-- 附录 A 第 1 步 (c)。保留对角块至多保留原有的 Frobenius 范数。 -/
 theorem diagonalBlocks_norm {n : ℕ} (A : Matrix (Fin n × Fin 3) (Fin n × Fin 3) ℝ) :
     ‖diagonalBlocks A‖ ≤ ‖A‖ := by
   have hs : ‖diagonalBlocks A‖^2 ≤ ‖A‖^2 := by
@@ -141,7 +141,7 @@ theorem diagonalBlocks_norm {n : ℕ} (A : Matrix (Fin n × Fin 3) (Fin n × Fin
     · simp [diagonalBlocks,h,sq_nonneg]
   exact le_of_pow_le_pow_left₀ (by norm_num : (2:ℕ) ≠ 0) (norm_nonneg _) hs
 
-/-- 附录 A 第三步。加权惩罚由 2L 的最大距离和 Frobenius 范数平方控制。 -/
+/-- 附录 A 第 1 步 (c)。加权惩罚由 2L 的最大距离和 Frobenius 范数平方控制。 -/
 theorem penalty_upper {n : ℕ} (t : Fin n → ℝ) (T L : ℝ) (ht : ∀ i, |t i| ≤ L)
     (A : Matrix (Fin n × Fin 3) (Fin n × Fin 3) ℝ) :
     penalty t T A ≤ (1/2)*T^2*(2*L)^2*‖A‖^2 := by
@@ -160,7 +160,7 @@ theorem penalty_upper {n : ℕ} (t : Fin n → ℝ) (T L : ℝ) (ht : ∀ i, |t 
   rw [Finset.mul_sum]
   exact Finset.sum_le_sum (fun q _ => mul_le_mul_of_nonneg_right (gap p.1 q.1) (sq_nonneg _))
 
-/-- 附录 A 第三步。对原始块和原始惩罚，仅用关键恒等式及其中的余项界得到可行点比较上界。 -/
+/-- 附录 A 第 1 步 (c)。对原始块和原始惩罚，仅用关键恒等式及其中的余项界得到可行点比较上界。 -/
 theorem upper_for_cayley {n : ℕ} (t : Fin n → ℝ)
     (S : Matrix (Fin n × Fin 3) (Fin n × Fin 3) ℝ) (L T fVQ fQ M ω : ℝ)
     (hL : 16 ≤ L) (hT : L^20 ≤ T) (ht : ∀ i, |t i| ≤ L) (hS : Sᵀ = -S)

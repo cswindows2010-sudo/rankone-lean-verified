@@ -1,11 +1,11 @@
 import Mathlib
 
-/-! 附录 A。正交约束、加权配方和命题 4 的双向误差传递。 -/
+/-! 附录 A。正交约束、加权配方和命题 4.2 的双向误差传递。 -/
 namespace RankOne.Appendix
 
 open scoped BigOperators Matrix
 
-/-- 附录 A 第一步。把反对称矩阵加到单位阵上，列 Gram 矩阵多出一个平方项。 -/
+/-- 附录 A 第 1 步 (a)。把反对称矩阵加到单位阵上，列 Gram 矩阵多出一个平方项。 -/
 theorem skew_gram {ι : Type*} [Fintype ι] [DecidableEq ι]
     (S : Matrix ι ι ℝ) (hS : S.transpose = -S) :
     (1 + S).transpose * (1 + S) = 1 + S.transpose * S := by
@@ -33,7 +33,7 @@ theorem skew_increment_orthogonal_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
   · rintro rfl
     simp
 
-/-- 附录 A 第一步 (1)。在行、列平方和均为一时，主迹项之差等于加权交换子平方和的一半。 -/
+/-- 附录 A 第 1 步 (a) (1)。在行、列平方和均为一时，主迹项之差等于加权交换子平方和的一半。 -/
 theorem commutator_penalty {ι : Type*} [Fintype ι]
     (d : ι → ℝ) (v : Matrix ι ι ℝ)
     (hrow : ∀ i, ∑ j, (v i j)^2 = 1) (hcol : ∀ j, ∑ i, (v i j)^2 = 1) :
@@ -55,7 +55,7 @@ theorem commutator_penalty {ι : Type*} [Fintype ι]
   rw [expand, row, col]
   ring
 
-/-- 附录 A 第一步 (1)。对真正的正交矩阵 V，主迹项与对角基准的差等于交换子的加权平方和。 -/
+/-- 附录 A 第 1 步 (a) (1)。对真正的正交矩阵 V，主迹项与对角基准的差等于交换子的加权平方和。 -/
 theorem diagonal_trace_penalty {ι : Type*} [Fintype ι] [DecidableEq ι]
     (d : ι → ℝ) (V : Matrix ι ι ℝ) (hV : V.transpose * V = 1) :
     ((Matrix.diagonal d)^2).trace -
@@ -85,7 +85,7 @@ theorem diagonal_trace_penalty {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [hdiag, htrace]
   exact commutator_penalty d V rows cols
 
-/-- 附录 A 第一步 (3)。按非对角块的所有元素求和，加权惩罚与线性项可以精确配方。 -/
+/-- 附录 A 第 1 步 (a) (3)。按非对角块的所有元素求和，加权惩罚与线性项可以精确配方。 -/
 theorem complete_penalty {ι : Type*} (s : Finset ι)
     (w r z g : ι → ℝ) (hg : ∀ i ∈ s, g i = -w i * z i) :
     (∑ i ∈ s, w i * (r i - z i)^2 / 2) =
@@ -97,7 +97,7 @@ theorem complete_penalty {ι : Type*} (s : Finset ι)
   rw [hg i hi]
   ring
 
-/-- 附录 A 第二步。相对误差至多 η pen(R) 时，配方损失至多 2η pen(S)。 -/
+/-- 附录 A 第 1 步 (b)。相对误差至多 η pen(R) 时，配方损失至多 2η pen(S)。 -/
 theorem lower_penalty (fY fQ penS penR penDiff ω η : ℝ)
     (hId : fY - fQ + penS = penDiff + ω) (hω : |ω| ≤ η * penR)
     (hsplit : penR ≤ 2 * penDiff + 2 * penS)
@@ -108,7 +108,7 @@ theorem lower_penalty (fY fQ penS penR penDiff ω η : ℝ)
   have hd := mul_nonneg (show 0 ≤ 1 - 2 * η by linarith) hdiff
   linarith
 
-/-- 附录 A 第三步。以原文 S/2 作 X，给定 I−X 的右逆，Cayley 构造得到正交矩阵。 -/
+/-- 附录 A 第 1 步 (c)。以原文 S/2 作 X，给定 I−X 的右逆，Cayley 构造得到正交矩阵。 -/
 theorem cayley_orthogonal_of_inverse {ι : Type*} [Fintype ι] [DecidableEq ι]
     (X W : Matrix ι ι ℝ) (hX : X.transpose = -X) (hinv : (1 - X) * W = 1) :
     ((1 + X) * W).transpose * ((1 + X) * W) = 1 := by
@@ -124,7 +124,7 @@ theorem cayley_orthogonal_of_inverse {ι : Type*} [Fintype ι] [DecidableEq ι]
       simp only [Matrix.transpose_mul, mul_assoc]
     _ = 1 := by rw [hinv]; simp
 
-/-- 附录 A 第三步。反对称 X 使 I−X 具有真正的矩阵右逆。 -/
+/-- 附录 A 第 1 步 (c)。反对称 X 使 I−X 具有真正的矩阵右逆。 -/
 theorem cayley_inverse_right {ι : Type*} [Fintype ι] [DecidableEq ι]
     (X : Matrix ι ι ℝ) (hX : X.transpose = -X) :
     (1 - X) * (1 - X)⁻¹ = 1 := by
@@ -143,17 +143,17 @@ theorem cayley_inverse_right {ι : Type*} [Fintype ι] [DecidableEq ι]
     norm_num at hdet
   exact Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hne)
 
-/-- 附录 A 第三步。对任意实反对称 X，原文使用的 Cayley 矩阵确实正交。 -/
+/-- 附录 A 第 1 步 (c)。对任意实反对称 X，原文使用的 Cayley 矩阵确实正交。 -/
 theorem cayley_orthogonal {ι : Type*} [Fintype ι] [DecidableEq ι]
     (X : Matrix ι ι ℝ) (hX : X.transpose = -X) :
     ((1 + X) * (1 - X)⁻¹).transpose * ((1 + X) * (1 - X)⁻¹) = 1 :=
   cayley_orthogonal_of_inverse X _ hX (cayley_inverse_right X hX)
 
-/-- 附录 A 第四步。逐对合并常数、一次项和二次项，得到 vαvβ/2。 -/
+/-- 附录 A 第 2 步。逐对合并常数、一次项和二次项，得到 vαvβ/2。 -/
 theorem pair_affine_identity (x y : ℝ) :
     (4*x + 3)*(4*y + 3)/2 = 8*x*y + 6*(x+y) + 9/2 := by ring
 
-/-- 附录 A 第五步。在原文条件下，两个传递误差之和至多 L²⁰/T³。 -/
+/-- 附录 A 第 2 步末。在原文条件下，两个传递误差之和至多 L²⁰/T³。 -/
 theorem error_budget (L T : ℝ) (hL : 16 ≤ L) (hT : L^20 ≤ T) :
     8 * L^12 / T^4 + L^18 / T^3 ≤ L^20 / T^3 := by
   have hL1 : 1 ≤ L := by linarith
@@ -173,7 +173,7 @@ theorem error_budget (L T : ℝ) (hL : 16 ≤ L) (hT : L^20 ≤ T) :
       (mul_le_mul_of_nonneg_right hsq (by positivity)) (by positivity)
     _ = _ := by ring
 
-/-- §5 命题 4、附录 A 第五步。从两次矩阵比较、M 的替换界和块上恒等式推出命题 4 的精确误差。 -/
+/-- §4.5 命题 4.2、附录 A 第 2 步末。从两次矩阵比较、M 的替换界和块上恒等式推出命题 4.2 的精确误差。 -/
 theorem proposition4_of_comparisons {Y Q : Type*} (f : Y → ℝ)
     (block M M₀ Φ : Q → ℝ) (C L T fmin Φmin : ℝ) (hL : 16 ≤ L)
     (hT : L^20 ≤ T) (hf : IsLeast (Set.range f) fmin)

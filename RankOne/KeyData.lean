@@ -31,7 +31,7 @@ def innerDiag (A B : M n) := ∑ p, ∑ q, if p.1=q.1 then A p q*B p q else 0
 def frob (A : M n) := Real.sqrt (∑ p, ∑ q, (A p q)^2)
 def diagPart (A : M n) : M n := fun p q => if p.1=q.1 then A p q else 0
 
-/-- 附录 A 第一步 (1)。两个对角矩阵间的二次迹等于逐项的加权平方和。 -/
+/-- 附录 A 第 1 步 (a) (1)。两个对角矩阵间的二次迹等于逐项的加权平方和。 -/
 theorem trd_entries (x y : I n → ℝ) (V : M n) :
     trd x y V = ∑ i, ∑ j, x i*y j*(V i j)^2 := by
   change (∑ i, (diagonal x * V * diagonal y * Vᵀ) i i) = _

@@ -2,7 +2,7 @@ import RankOne.AppendixCayleyData
 import RankOne.PolarDeficit
 import RankOne.StepPenalty
 
-/-! 附录 A 第二步。从非对角能量控制真实目标的下比较。 -/
+/-! 附录 A 第 1 步 (b)。从非对角能量控制真实目标的下比较。 -/
 namespace RankOne.LowerComparison
 
 open scoped BigOperators Matrix
@@ -56,7 +56,7 @@ theorem M_bound (t u : Fin n → ℝ) (L T : ℝ) (Q : Fin n → MatrixBridge.O3
     _ ≤ L^2*(4*L^6) := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) hn 2) (by positivity)
     _ ≤ _ := by nlinarith only [show 0 ≤ L^8 by positivity]
 
-/-- 附录 A 第二步。按条目比较非负加权平方和，分解 R=(R−S)+S。 -/
+/-- 附录 A 第 1 步 (b)。按条目比较非负加权平方和，分解 R=(R−S)+S。 -/
 theorem split_pen (t : Fin n → ℝ) (T : ℝ) (R A : M n) :
     pen t T R ≤ 2*pen t T (R-A)+2*pen t T A := by
   unfold pen
@@ -69,7 +69,7 @@ theorem split_pen (t : Fin n → ℝ) (T : ℝ) (R A : M n) :
   have h := mul_nonneg (by positivity : 0 ≤ T^2*(t p.1-t q.1)^2) (sq_nonneg (R p q-2*A p q))
   nlinarith only [h]
 
-/-- 附录 A 第二步。由点间距下界，非对角块能量乘 T² 至多为 2L² pen(V−I)。 -/
+/-- 附录 A 第 1 步 (b)。由点间距下界，非对角块能量乘 T² 至多为 2L² pen(V−I)。 -/
 theorem off_le_pen (t : Fin n → ℝ) (T L : ℝ) (V : M n) (ht : Function.Injective t)
     (hs : ∀ i j, i≠j → |t i-t j|⁻¹ ≤ L) :
     T^2*PolarDeficit.offEnergy V ≤ 2*L^2*pen t T (V-1) := by

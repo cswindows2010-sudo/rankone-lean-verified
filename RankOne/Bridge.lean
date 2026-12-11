@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! §5 命题 5。使用原稿的无序点对求和，按坐标舍入到立方体的顶点。 -/
+/-! §4.5 命题 4.3。使用原稿的无序点对求和，按坐标舍入到立方体的顶点。 -/
 
 namespace RankOne.Bridge
 
@@ -13,11 +13,11 @@ variable {n : ℕ}
 noncomputable def energy (J : Fin n → Fin n → ℝ) (x : Fin n → ℝ) : ℝ :=
   ∑ i, ∑ j, if i < j then J i j * x i * x j else 0
 
-/-- §5，命题 5。将第 i 项设为 z。 -/
+/-- §4.5，命题 4.3。将第 i 项设为 z。 -/
 private def setAt (x : Fin n → ℝ) (i : Fin n) (z : ℝ) (j : Fin n) : ℝ :=
   if j = i then z else x j
 
-/-- §5，命题 5。固定其余坐标时，能量等于两个端点能量的仿射组合。 -/
+/-- §4.5，命题 4.3。固定其余坐标时，能量等于两个端点能量的仿射组合。 -/
 private theorem endpointAverage (J : Fin n → Fin n → ℝ) (x : Fin n → ℝ) (i : Fin n) :
     energy J x = (1 - x i) / 2 * energy J (setAt x i (-1)) +
       (1 + x i) / 2 * energy J (setAt x i 1) := by
@@ -42,7 +42,7 @@ private theorem endpointAverage (J : Fin n → Fin n → ℝ) (x : Fin n → ℝ
         <;> ring
   · simp [hjk]
 
-/-- §5，命题 5。区间内任一坐标移到某个端点后，能量可以不增。 -/
+/-- §4.5，命题 4.3。区间内任一坐标移到某个端点后，能量可以不增。 -/
 private theorem chooseEndpoint (J : Fin n → Fin n → ℝ) (x : Fin n → ℝ)
     (i : Fin n) (hi : |x i| ≤ 1) :
     ∃ a : ℝ, (a = -1 ∨ a = 1) ∧ energy J (setAt x i a) ≤ energy J x := by
@@ -65,7 +65,7 @@ private theorem chooseEndpoint (J : Fin n → Fin n → ℝ) (x : Fin n → ℝ)
     change energy J x < m at hsmall
     nlinarith
 
-/-- §5，命题 5。对一组指定坐标逐一舍入，同时保留先前舍入的坐标。 -/
+/-- §4.5，命题 4.3。对一组指定坐标逐一舍入，同时保留先前舍入的坐标。 -/
 private theorem roundSet (J : Fin n → Fin n → ℝ) (s : Finset (Fin n)) :
     ∀ x : Fin n → ℝ, (∀ i, |x i| ≤ 1) →
       ∃ y : Fin n → ℝ, (∀ i ∈ s, y i = -1 ∨ y i = 1) ∧
@@ -96,21 +96,21 @@ private theorem roundSet (J : Fin n → Fin n → ℝ) (s : Finset (Fin n)) :
       have hjs : j ∉ s := fun e => hj (Finset.mem_insert.mpr (Or.inr e))
       simpa [setAt, hji] using hrest j hjs
 
-/-- §5，命题 5。立方体内每个点的能量均不低于某个符号顶点的能量。 -/
+/-- §4.5，命题 4.3。立方体内每个点的能量均不低于某个符号顶点的能量。 -/
 theorem roundCube (J : Fin n → Fin n → ℝ) (x : Fin n → ℝ) (hx : ∀ i, |x i| ≤ 1) :
     ∃ s : Fin n → ℝ, (∀ i, s i = -1 ∨ s i = 1) ∧ energy J s ≤ energy J x := by
   obtain ⟨s, hs, _, hE⟩ := roundSet J Finset.univ x hx
   exact ⟨s, fun i => hs i (Finset.mem_univ _), hE⟩
 
-/-- §5，命题 5。将一个坐标投到闭区间 [-1, 1]。 -/
+/-- §4.5，命题 4.3。将一个坐标投到闭区间 [-1, 1]。 -/
 noncomputable def clip (x : ℝ) : ℝ := max (-1) (min 1 x)
 
-/-- §5，命题 5。投影坐标的绝对值至多为一。 -/
+/-- §4.5，命题 4.3。投影坐标的绝对值至多为一。 -/
 theorem clipBound (x : ℝ) : |clip x| ≤ 1 := by
   apply abs_le.mpr
   exact ⟨le_max_left _ _, max_le (by norm_num) (min_le_left _ _)⟩
 
-/-- §5，命题 5。对偏离区间的单个坐标配方得到 49 L⁸/T⁴。 -/
+/-- §4.5，命题 4.3。对偏离区间的单个坐标配方得到 49 L⁸/T⁴。 -/
 theorem completeSquare (L T z : ℝ) (hT : 0 < T) :
     -(49 * L ^ 8 / T ^ 4) ≤ z ^ 2 / 16 - (7 * L ^ 4 / (2 * T ^ 2)) * z := by
   have h := sq_nonneg (z / 4 - 7 * L ^ 4 / T ^ 2)
@@ -120,11 +120,11 @@ theorem completeSquare (L T z : ℝ) (hT : 0 < T) :
     <;> ring
   linarith
 
-/-- §5，式 (5.1) 前。用点的位置和电量构造两点间的系数。 -/
+/-- §4.1，式 (4.1) 前。用点的位置和电量构造两点间的系数。 -/
 noncomputable def coupling (u t : Fin n → ℝ) (i j : Fin n) : ℝ :=
   u i * u j / (t i - t j) ^ 2
 
-/-- §5，命题 5。投影前后一个乘积的差由两个坐标各自的偏差控制。 -/
+/-- §4.5，命题 4.3。投影前后一个乘积的差由两个坐标各自的偏差控制。 -/
 private theorem productLoss (x x' y y' : ℝ) (hx : |x| ≤ 7) (hy' : |y'| ≤ 1) :
     y * y' - x * x' ≤ 7 * (|x - y| + |x' - y'|) := by
   calc
@@ -134,7 +134,7 @@ private theorem productLoss (x x' y y' : ℝ) (hx : |x| ≤ 7) (hy' : |y'| ≤ 1
     _ ≤ 1 * |x - y| + 7 * |x' - y'| := by gcongr
     _ ≤ _ := by linarith [abs_nonneg (x-y)]
 
-/-- §5，命题 5。投影至立方体时，能量的增量至多为 7 L⁴ ∑uᵢζᵢ。 -/
+/-- §4.5，命题 4.3。投影至立方体时，能量的增量至多为 7 L⁴ ∑uᵢζᵢ。 -/
 theorem clipEnergy (u t x : Fin n → ℝ) (L : ℝ) (hL : 0 ≤ L)
     (hn : 2 * (n : ℝ) ≤ L) (hu : ∀ i, 0 ≤ u i) (huL : ∀ i, u i ≤ L)
     (hsep : ∀ i j, i < j → |t i - t j|⁻¹ ≤ L) (hx : ∀ i, |x i| ≤ 7) :
@@ -191,7 +191,7 @@ theorem clipEnergy (u t x : Fin n → ℝ) (L : ℝ) (hL : 0 ≤ L)
       exact mul_le_mul_of_nonneg_right hn (mul_nonneg (by norm_num) (pow_nonneg hL _))
     _ = _ := by ring
 
-/-- §5，式 (5.2)。每个块的罚项，加上块间耦合能量除以 2T²。 -/
+/-- §4，式 (4.12)。每个块的罚项，加上块间耦合能量除以 2T²。 -/
 noncomputable def blockObjective {B : Type*} (u t : Fin n → ℝ) (T : ℝ) (v φ : B → ℝ)
     (Q : Fin n → B) : ℝ :=
   (∑ i, u i * φ (Q i)) + energy (coupling u t) (fun i => v (Q i)) / (2 * T ^ 2)
@@ -200,7 +200,7 @@ noncomputable def blockObjective {B : Type*} (u t : Fin n → ℝ) (T : ℝ) (v 
 def signValues (J : Fin n → Fin n → ℝ) : Set ℝ :=
   {e | ∃ s : Fin n → ℝ, (∀ i, s i = -1 ∨ s i = 1) ∧ energy J s = e}
 
-/-- §5，命题 5。原文总电量界 ∑uᵢ ≤ L²。 -/
+/-- §4.5，命题 4.3。原文总电量界 ∑uᵢ ≤ L²。 -/
 private theorem totalCharge (u : Fin n → ℝ) (L : ℝ) (hL : 0 ≤ L) (hn : (n:ℝ) ≤ L)
     (huL : ∀ i, u i ≤ L) : ∑ i, u i ≤ L ^ 2 := by
   calc
@@ -209,7 +209,7 @@ private theorem totalCharge (u : Fin n → ℝ) (L : ℝ) (hL : 0 ≤ L) (hn : (
     _ ≤ L * L := mul_le_mul_of_nonneg_right hn hL
     _ = _ := by ring
 
-/-- §5，命题 5，式 (5.4)。由单块引理和数据大小界证明块目标最小值的双侧界。 -/
+/-- §4.5，命题 4.3，式 (4.14)。由单块引理和数据大小界证明块目标最小值的双侧界。 -/
 theorem blockMinimumBounds {B : Type*} (u t : Fin n → ℝ) (v φ : B → ℝ)
     (L T E : ℝ) (hL : 16 ≤ L) (hn : 3 * (n : ℝ) ≤ L) (hT : 0 < T)
     (hu : ∀ i, 0 ≤ u i) (huL : ∀ i, u i ≤ L)
@@ -282,7 +282,7 @@ theorem blockMinimumBounds {B : Type*} (u t : Fin n → ℝ) (v φ : B → ℝ)
       _ ≤ blockObjective u t T v φ Q := csInf_le hbelow ⟨Q, rfl⟩
       _ = _ := by simp [blockObjective, hzero, hvalue, hsval]
 
-/-- §5，命题 5。将附录误差 L²⁰/T³ 与离开立方体的误差 49 L¹⁰/T⁴ 合并。 -/
+/-- §4.5，命题 4.3。将附录误差 L²⁰/T³ 与离开立方体的误差 49 L¹⁰/T⁴ 合并。 -/
 theorem combineErrors (L T : ℝ) (hL : 16 ≤ L) (hT : L ^ 20 ≤ T) :
     L ^ 20 / T ^ 3 + 49 * L ^ 10 / T ^ 4 ≤ L ^ 23 / T ^ 3 := by
   have hL1 : 1 ≤ L := by linarith
@@ -311,7 +311,7 @@ theorem combineErrors (L T : ℝ) (hL : 16 ≤ L) (hT : L ^ 20 ≤ T) :
     _ = (L ^ 20 + 49 * L ^ 10 / T) / T ^ 3 := by field_simp [ne_of_gt hTpos] <;> ring
     _ ≤ _ := div_le_div_of_nonneg_right (by linarith) (by positivity)
 
-/-- §5，命题 5。以命题 4 和式 (5.4) 为输入，得到原文精确的 L²³/T³ 界。 -/
+/-- §4.5，命题 4.3。以命题 4.2 和式 (4.14) 为输入，得到原文精确的 L²³/T³ 界。 -/
 theorem proposition5 (L T E p f C : ℝ) (hL : 16 ≤ L) (hT : L ^ 20 ≤ T)
     (prop4 : |f - C - p| ≤ L ^ 20 / T ^ 3)
     (hblock : E / (2 * T ^ 2) - 49 * L ^ 10 / T ^ 4 ≤ p ∧ p ≤ E / (2 * T ^ 2)) :

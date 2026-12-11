@@ -30,7 +30,7 @@ theorem pack_orthogonal (Q : Fin n → MatrixBridge.O3) :
     simp [pack, Matrix.transpose_apply, hki]
   · simp
 
-/-- 附录 A 第四步。将实际的 b 乘上块对角矩阵得到各块的第一列乘以电量。 -/
+/-- 附录 A 第 2 步。将实际的 b 乘上块对角矩阵得到各块的第一列乘以电量。 -/
 theorem packed_mulVec (u : Fin n → ℝ) (Q : Fin n → MatrixBridge.O3)
     (i : Fin n) (r : Fin 3) :
     ((pack Q).mulVec (Spectrum.b u)) (i,r) = (Q i).1 r 0 * u i := by
@@ -46,7 +46,7 @@ theorem packed_mulVec (u : Fin n → ℝ) (Q : Fin n → MatrixBridge.O3)
 def pairs (F : Fin n → Fin n → ℝ) : ℝ :=
   ∑ i, ∑ j, if i < j then F i j else 0
 
-/-- 附录 A 第四步。把一般有向点对的贡献归并到无序点对，方向交换只出现一次。 -/
+/-- 附录 A 第 2 步。把一般有向点对的贡献归并到无序点对，方向交换只出现一次。 -/
 theorem directed_pairs (F : Fin n → Fin n → ℝ) (h : ∀ i, F i i = 0) :
     (∑ i, ∑ j, F i j) = pairs (fun i j => F i j + F j i) := by
   classical

@@ -1,22 +1,22 @@
 import RankOne.KeyData
 
-/-! 附录 A 第一步 (4)：利用坐标平方和直接估计三个对角权重的迹差。 -/
+/-! 附录 A 第 1 步 (a) (4)：利用坐标平方和直接估计三个对角权重的迹差。 -/
 namespace RankOne.AppendixTraceBound
 noncomputable section
 open Matrix RankOne.AppendixKey
 open scoped Matrix BigOperators
 variable {n : ℕ}
 
-/-- 附录 A 第一步 (4)。Frobenius 范数的平方等于元素平方和。 -/
+/-- 附录 A 第 1 步 (a) (4)。Frobenius 范数的平方等于元素平方和。 -/
 theorem frob_sq (A : M n) : frob A ^ 2 = ∑ i, ∑ j, (A i j)^2 :=
   Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
 
-/-- 附录 A 第一步 (4)。Frobenius 范数平方等于 AAᵀ 的迹。 -/
+/-- 附录 A 第 1 步 (a) (4)。Frobenius 范数平方等于 AAᵀ 的迹。 -/
 theorem frob_sq_trace (A : M n) : frob A ^ 2 = (A*Aᵀ).trace := by
   rw [frob_sq]
   simp [Matrix.trace,Matrix.diag,Matrix.mul_apply,Matrix.transpose_apply,pow_two]
 
-/-- 附录 A 第一步 (4)。右乘正交矩阵保持 Frobenius 范数。 -/
+/-- 附录 A 第 1 步 (a) (4)。右乘正交矩阵保持 Frobenius 范数。 -/
 theorem frob_orth_mul (A Q : M n) (hq : Qᵀ*Q=1) : frob (A*Q)=frob A := by
   have hq' := Matrix.mul_eq_one_comm.mp hq
   have he : frob (A*Q)^2=frob A^2 := by
@@ -29,7 +29,7 @@ theorem frob_orth_mul (A Q : M n) (hq : Qᵀ*Q=1) : frob (A*Q)=frob A := by
     _ = Real.sqrt (frob A^2) := congrArg Real.sqrt he
     _ = _ := Real.sqrt_sq h2
 
-/-- 附录 A 第一步 (4)。正交矩阵的 Frobenius 范数等于维数的平方根。 -/
+/-- 附录 A 第 1 步 (a) (4)。正交矩阵的 Frobenius 范数等于维数的平方根。 -/
 theorem orth_frob (Q : M n) (hq : Qᵀ*Q=1) : frob Q = Real.sqrt (3*(n:ℝ)) := by
   have hr := Matrix.mul_eq_one_comm.mp hq
   have h1 : frob Q ^ 2 = 3*(n:ℝ) := by
@@ -40,7 +40,7 @@ theorem orth_frob (Q : M n) (hq : Qᵀ*Q=1) : frob Q = Real.sqrt (3*(n:ℝ)) := 
 
 def weight (x y : I n → ℝ) (A : M n) : M n := fun i j => x i*y j*A i j
 
-/-- 附录 A 第一步 (4)。对角权重有界时，加权矩阵内积受两个 Frobenius 范数控制。 -/
+/-- 附录 A 第 1 步 (a) (4)。对角权重有界时，加权矩阵内积受两个 Frobenius 范数控制。 -/
 theorem abs_weighted_inner (x y : I n → ℝ) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hx : ∀ i, |x i|≤a) (hy : ∀ i, |y i|≤b) (A B : M n) :
     |AppendixKey.inner (weight x y A) B| ≤ (a*b)*(frob A*frob B) := by
@@ -64,7 +64,7 @@ theorem abs_weighted_inner (x y : I n → ℝ) {a b : ℝ} (ha : 0 ≤ a) (hb : 
     _ = (a*b)*(∑ i, ∑ j, |A i j| * |B i j|) := by simp only [Finset.mul_sum]
     _ ≤ _ := mul_le_mul_of_nonneg_left hcs (mul_nonneg ha hb)
 
-/-- 附录 A 第一步 (4)。在对角块内，RQ 与 R_d Q 的条目相同。 -/
+/-- 附录 A 第 1 步 (a) (4)。在对角块内，RQ 与 R_d Q 的条目相同。 -/
 theorem within_block (Q : Fin n → MatrixBridge.O3) (R : M n) (i j : I n) (hij : i.1=j.1) :
     (R*AppendixBlock.pack Q) i j = (diagPart R*AppendixBlock.pack Q) i j := by
   simp only [Matrix.mul_apply]
@@ -75,7 +75,7 @@ theorem within_block (Q : Fin n → MatrixBridge.O3) (R : M n) (i j : I n) (hij 
   · have hk : k.1 ≠ j.1 := fun he => h (hij.trans he.symm)
     simp [AppendixBlock.pack,hk]
 
-/-- 附录 A 第一步 (4)。迹差恰好分解成只看 R_d 的一次项和 R 的二次项。 -/
+/-- 附录 A 第 1 步 (a) (4)。迹差恰好分解成只看 R_d 的一次项和 R 的二次项。 -/
 theorem trace_variation (x y : I n → ℝ) (Q : Fin n → MatrixBridge.O3) (V : M n) :
     trd x y (V*AppendixBlock.pack Q)-trd x y (AppendixBlock.pack Q) =
     2*AppendixKey.inner (weight x y (AppendixBlock.pack Q)) (diagPart (V-1)*AppendixBlock.pack Q)+
@@ -103,7 +103,7 @@ theorem trace_variation (x y : I n → ℝ) (Q : Fin n → MatrixBridge.O3) (V :
       2*(x i*y j*Q' i j*(diagPart R*Q') i j)+x i*y j*(R*Q') i j*(R*Q') i j
     rw [hz]; ring
 
-/-- 附录 A 第一步 (4)。只用维数和对角权重上界，证明三组实际迹差共用的范数不等式。 -/
+/-- 附录 A 第 1 步 (a) (4)。只用维数和对角权重上界，证明三组实际迹差共用的范数不等式。 -/
 theorem trace_variation_bound (x y : I n → ℝ) (L a b : ℝ)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hx : ∀ i, |x i|≤a) (hy : ∀ i, |y i|≤b)
     (hL : 2*Real.sqrt (3*(n:ℝ)) ≤ L) (Q : Fin n → MatrixBridge.O3) (V : M n) :
@@ -126,7 +126,7 @@ theorem trace_variation_bound (x y : I n → ℝ) (L a b : ℝ)
     (a*b)*(L*frob (diagPart R) + frob R^2)
   nlinarith only [h1,h2,h3]
 
-/-- 附录 A 第一步 (4)。分别代入原稿的 (D,B)、(A,D)、(A,B)，得到三个精确的迹差界。 -/
+/-- 附录 A 第 1 步 (a) (4)。分别代入原稿的 (D,B)、(A,D)、(A,B)，得到三个精确的迹差界。 -/
 theorem three_traces (t u : Fin n → ℝ) (L : ℝ) (hL : 16 ≤ L) (hn : 3*(n:ℝ) ≤ L)
     (ht : ∀ i, |t i| ≤ L) (hu : ∀ i, 0 ≤ u i) (hub : ∀ i, u i ≤ L)
     (Q : Fin n → MatrixBridge.O3) (V : M n) :

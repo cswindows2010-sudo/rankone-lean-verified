@@ -2,7 +2,7 @@ import RankOne.LinearRemainder
 import RankOne.PolarBlock
 import RankOne.LowerBounds
 
-/-! 附录 A 第二步。从非对角能量控制真实目标的下比较。 -/
+/-! 附录 A 第 1 步 (b)。从非对角能量控制真实目标的下比较。 -/
 namespace RankOne.LowerComparison
 
 open scoped BigOperators Matrix
@@ -10,7 +10,7 @@ open Matrix AppendixKey StepPenalty
 noncomputable section
 variable {n : ℕ}
 
-/-- 附录 A 第二步，式 lower。对任意原问题可行矩阵，实际极分解产生满足 L¹⁸/T³ 下比较的块矩阵。 -/
+/-- 附录 A 第 1 步 (b)，式 (A.3)。对任意原问题可行矩阵，实际极分解产生满足 L¹⁸/T³ 下比较的块矩阵。 -/
 theorem comparison (t u : Fin n → ℝ) (L T : ℝ)
     (hL : 16 ≤ L) (hn : 3*(n:ℝ) ≤ L) (hT : L^20 ≤ T) (ht : ∀ i, |t i| ≤ L)
     (hinj : Function.Injective t) (hu : ∀ i, 0 ≤ u i) (huL : ∀ i, u i ≤ L)

@@ -2,13 +2,13 @@ import Mathlib
 
 namespace RankOne.Composition
 
-/-- §6，式 Ttau。取原文指定的向上取整，再把整数嵌入实数作估计。 -/
+/-- §5，式 (5.1)。取原文指定的向上取整，再把整数嵌入实数作估计。 -/
 noncomputable def scale (L δ : ℝ) : ℝ := (⌈L ^ 30 * (1 + δ⁻¹)⌉ : ℤ)
 
-/-- §6，式 Ttau。给定常数项和符号能量阈值，得到矩阵问题的阈值。 -/
+/-- §5，式 (5.1)。给定常数项和符号能量阈值，得到矩阵问题的阈值。 -/
 noncomputable def threshold (C θ T : ℝ) : ℝ := C + θ / (2 * T ^ 2)
 
-/-- §6，合成前的尺度估计。原文的取整保证 T≥L²⁰，并使桥接误差至多占间隙的一半。 -/
+/-- §5，合成前的尺度估计。原文的取整保证 T≥L²⁰，并使桥接误差至多占间隙的一半。 -/
 theorem scale_bounds {L δ : ℝ} (hL : 16 ≤ L) (hδ : 0 < δ) :
     L ^ 20 ≤ scale L δ ∧ 0 < scale L δ ∧
       L ^ 23 / scale L δ ^ 3 ≤ δ / (4 * scale L δ ^ 2) := by
@@ -47,7 +47,7 @@ theorem scale_bounds {L δ : ℝ} (hL : 16 ≤ L) (hδ : 0 < δ) :
     _ ≤ (δ * T) * T ^ 2 := mul_le_mul_of_nonneg_right hsep (sq_nonneg T)
     _ = _ := by ring
 
-/-- §6，合成的两个定量方向。是例与否例的最优值各距阈值至少 δ/(4T²)。 -/
+/-- §5，合成的两个定量方向。是例与否例的最优值各距阈值至少 δ/(4T²)。 -/
 theorem gap_margins (P : Prop) (L δ θ E C F : ℝ) (hL : 16 ≤ L) (hδ : 0 < δ)
     (yes : P → E ≤ θ - δ) (no : ¬P → θ + δ ≤ E)
     (h5 : |F - C - E / (2 * scale L δ ^ 2)| ≤ L ^ 23 / scale L δ ^ 3) :
@@ -73,7 +73,7 @@ theorem gap_margins (P : Prop) (L δ θ E C F : ℝ) (hL : 16 ≤ L) (hδ : 0 < 
     change C + θ / (2 * T ^ 2) + δ / (4 * T ^ 2) ≤ F
     linarith only [hlo, he, hid]
 
-/-- §6，命题 3 和命题 5 的合成。在两项明确的前提下，划分与矩阵阈值判定等价。 -/
+/-- §5，命题 3.5 和命题 4.3 的合成。在两项明确的前提下，划分与矩阵阈值判定等价。 -/
 theorem partition_iff_threshold (P : Prop) (L δ θ E C F : ℝ)
     (hL : 16 ≤ L) (hδ : 0 < δ)
     (gap : (P → E ≤ θ - δ) ∧ (¬P → θ + δ ≤ E))

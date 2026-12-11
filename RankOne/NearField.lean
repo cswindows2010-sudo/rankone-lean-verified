@@ -2,13 +2,13 @@ import RankOne.NearKernel
 import RankOne.Moments
 import RankOne.BinomialMass
 
-/-! §3.3 命题 2 的远簇求和与原稿的最终跨簇误差界。 -/
+/-! §3.3 命题 3.4 的远簇求和与原稿的最终跨簇误差界。 -/
 noncomputable section
 open scoped BigOperators
 namespace RankOne.NearField
 open RankOne.Clusters RankOne.Points RankOne.Moments
 
-/-- §3.3，命题 2：乘上远簇的 P 并求和后，主项精确为 γ+μ₁μ₃/cₗ²。 -/
+/-- §3.3，命题 3.4：乘上远簇的 P 并求和后，主项精确为 γ+μ₁μ₃/cₗ²。 -/
 theorem far_main {m : ℕ} (w : Fin m → ℕ) (l : Fin m) (hc : c w l ≠ 0)
     (hr : ∀ j : J m, r w j ≠ 0) :
     (∑ j : J m, P w (l,j)*(mu w 1/t w (l,j)^2)) =
@@ -22,7 +22,7 @@ theorem far_main {m : ℕ} (w : Fin m → ℕ) (l : Fin m) (hc : c w l ≠ 0)
   change (d (k m) j.val*(c w l^2+1/r w j)) * (A/(c w l*r w j)^2) = _
   field_simp [hc, hr j] <;> ring
 
-/-- §3.3，命题 2：将近簇各点先相加，再逐个乘以远簇电量。 -/
+/-- §3.3，命题 3.4：将近簇各点先相加，再逐个乘以远簇电量。 -/
 theorem pairCoeff_reorder {m : ℕ} (w : Fin m → ℕ) (i l : Fin m) :
     pairCoeff w i l = ∑ z : J m, P w (l,z) *
       ∑ j : J m, P w (i,j)/(t w (l,z)-t w (i,j))^2 := by
@@ -37,7 +37,7 @@ theorem pairCoeff_reorder {m : ℕ} (w : Fin m → ℕ) (i l : Fin m) :
   rw [show (t w (i,j)-t w (l,z))^2 = (t w (l,z)-t w (i,j))^2 by ring]
   ring
 
-/-- §3.3，命题 2：对整个远簇求和时，近簇残差由 5(k+1)2^(4k+5)γh⁸ 控制。 -/
+/-- §3.3，命题 3.4：对整个远簇求和时，近簇残差由 5(k+1)2^(4k+5)γh⁸ 控制。 -/
 theorem near_sum_bound {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i)
     (i l : Fin m) (hil : i < l) :
     |pairCoeff w i l - (gamma w + mu w 1 * mu w 3/c w l^2)| ≤
@@ -132,7 +132,7 @@ theorem near_sum_bound {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i,
       rw [show 4*n+5 = (2*n+2)+(2*n+3) by omega, pow_add (2:ℝ) (2*n+2) (2*n+3)]
       ring
 
-/-- §3.3，命题 2：远簇主项中保留的 μ₁μ₃/cₗ² 至多为 (k+2)γh⁸/2。 -/
+/-- §3.3，命题 3.4：远簇主项中保留的 μ₁μ₃/cₗ² 至多为 (k+2)γh⁸/2。 -/
 theorem far_correction_bound {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i)
     (l : Fin m) :
     |mu w 1 * mu w 3 / c w l^2| ≤ (((k m:ℝ)+2)/2)*gamma w*h w^8 := by
@@ -169,7 +169,7 @@ theorem far_correction_bound {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : 
       mul_le_mul (mul_le_mul_of_nonneg_left hratio hgam.le) hstep (by positivity) (by positivity)
     _ = _ := by ring
 
-/-- §3.3，命题 2：原稿构造的每一对跨簇系数满足 |γᵢₗ−γ|≤γ/(4W²)。 -/
+/-- §3.3，命题 3.4：原稿构造的每一对跨簇系数满足 |γᵢₗ−γ|≤γ/(4W²)。 -/
 theorem intercluster {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i) :
     PairEstimate w := by
   let a : Fin m := ⟨0, by omega⟩

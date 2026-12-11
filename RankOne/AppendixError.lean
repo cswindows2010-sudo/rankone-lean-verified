@@ -2,7 +2,7 @@ import RankOne.AppendixBlock
 import RankOne.Appendix
 import RankOne.Replacement
 
-/-! 附录 A 第四步的 MM0 误差界。使用真实梯度块的两个秩一项直接计算。 -/
+/-! 附录 A 第 2 步的式 (A.6)。使用真实梯度块的两个秩一项直接计算。 -/
 namespace RankOne.AppendixError
 
 open scoped BigOperators Matrix
@@ -11,7 +11,7 @@ noncomputable section
 
 variable {n : ℕ}
 
-/-- 附录 A 第五步。由实际能量的逐项界，证明块目标有下界。 -/
+/-- 附录 A 第 2 步末。由实际能量的逐项界，证明块目标有下界。 -/
 private theorem block_bdd (t u : Fin n → ℝ) (T : ℝ) (hu : ∀ i, 0 ≤ u i) :
     BddBelow (Set.range (Bridge.blockObjective u t T (fun q : MatrixBridge.O3 => Template.v q.1)
       (fun q => Template.phi q.1))) := by
@@ -44,7 +44,7 @@ private theorem block_bdd (t u : Fin n → ℝ) (T : ℝ) (hu : ∀ i, 0 ≤ u i
   change _ ≤ (∑ i, u i*Template.phi (q i).1) + Bridge.energy J _/(2*T^2)
   linarith [div_le_div_of_nonneg_right hE (by positivity : 0 ≤ 2*T^2)]
 
-/-- §5 命题 4、附录 A。对实际极值只保留极分解下界和 Cayley 上界两条逐矩阵比较。 -/
+/-- §4.5 命题 4.2、附录 A。对实际极值只保留极分解下界和 Cayley 上界两条逐矩阵比较。 -/
 theorem matrixProposition4_of_polar_cayley
     (t u : Fin n → ℝ) (L T : ℝ) (hL : 16 ≤ L) (hn : 3*(n:ℝ) ≤ L)
     (hT : L^20 ≤ T) (hu : ∀ i, 0 ≤ u i) (huL : ∀ i, u i ≤ L)

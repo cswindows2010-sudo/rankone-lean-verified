@@ -2,7 +2,7 @@ import RankOne.LinearRemainder
 import RankOne.AppendixCayley
 import RankOne.StepPenalty
 
-/-! 附录 A 第三步。把通用 Cayley 可行扰动、真实的关键恒等式和余项界接到原矩阵目标。 -/
+/-! 附录 A 第 1 步 (c)。把通用 Cayley 可行扰动、真实的关键恒等式和余项界接到原矩阵目标。 -/
 namespace RankOne.AppendixUpper
 
 open Matrix
@@ -25,12 +25,12 @@ theorem penalty_eq (t : Fin n → ℝ) (T : ℝ) (A : M n) :
   intro j _
   ring
 
-/-- 附录 A 第一、三步。对原式构造的 S，其惩罚恰为原文的 M(Q)/T²。 -/
+/-- 附录 A 第 1 步 (a)、(c)。对原式构造的 S，其惩罚恰为原文的 M(Q)/T²。 -/
 theorem pen_step (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3)
     (hT : T ≠ 0) (hinj : Function.Injective t) : pen t T (S t u T Q) = AppendixError.M t u T Q/T^2 :=
   StepPenalty.pen_step t u T hinj hT Q
 
-/-- 附录 A 第三步。实际 Cayley 候选的目标余项恰为第一步关键恒等式中的 ω。 -/
+/-- 附录 A 第 1 步 (c)。实际 Cayley 候选的目标余项恰为式 (A.1)中的 ω。 -/
 theorem localError_eq (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3)
     (hT : T≠0) (hinj : Function.Injective t) :
     AppendixCayley.localError t u T Q = omega t u T Q (CayleyBounds.rotation (AppendixCayley.step t u T Q)) := by
@@ -48,7 +48,7 @@ theorem localError_eq (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridg
   change _ = pen t T ((V-1)-S') + omega t u T Q V at he
   linarith
 
-/-- 附录 A 第三步。每个块正交点都有实际正交可行点使目标至多增加 L¹⁸/T³。 -/
+/-- 附录 A 第 1 步 (c)，式 (A.4) 的逐点上界。每个块正交点都有实际正交可行点使目标至多增加 L¹⁸/T³。 -/
 theorem upper (t u : Fin n → ℝ) (L T : ℝ)
     (hL : 16 ≤ L) (hn : 3*(n:ℝ) ≤ L) (hT : L^20 ≤ T)
     (ht : ∀ i, |t i| ≤ L) (hu : ∀ i, 0 ≤ u i) (huL : ∀ i, u i ≤ L)

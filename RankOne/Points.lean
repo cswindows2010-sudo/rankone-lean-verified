@@ -7,7 +7,7 @@ open Filter
 namespace RankOne.Points
 open RankOne.Clusters
 
-/-- §3.1，式 (kh)。给定正整数划分输入，步长为正，簇宽不超过一倍，逆步长至少为四。 -/
+/-- §3.1，式 (3.1)。给定正整数划分输入，步长为正，簇宽不超过一倍，逆步长至少为四。 -/
 theorem spacing {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i) :
     0 < h w ∧ (k m : ℝ) * h w ≤ 1 ∧ 4 ≤ (h w)⁻¹ := by
   let i : Fin m := ⟨0, by omega⟩
@@ -96,7 +96,7 @@ theorem u_pos {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i)
     add_pos_of_nonneg_of_pos (sq_nonneg _) (one_div_pos.mpr hr)
   exact mul_pos (by exact_mod_cast hw p.1) (abs_pos.mpr (mul_ne_zero hcoef hq.ne'))
 
-/-- §3.3，引理 2 的应用。在任意正步长下，前两个倒数矩的交错二项和都严格为正。 -/
+/-- §3.3，引理 3.3 的应用。在任意正步长下，前两个倒数矩的交错二项和都严格为正。 -/
 theorem reciprocal_moments_pos (n : ℕ) (g : ℝ) (hg : 0 < g) :
     (0 < ∑ j ∈ Finset.range (n+1), d n j / (1+(j:ℝ)*g)) ∧
     (0 < ∑ j ∈ Finset.range (n+1), d n j / (1+(j:ℝ)*g)^2) := by
@@ -150,7 +150,7 @@ theorem reciprocal_moments_pos (n : ℕ) (g : ℝ) (hg : 0 < g) :
     have hpos := div_pos (mul_pos hA hp) (sq_pos_of_pos (hD (n+1)))
     linarith
 
-/-- §3.3，式 (gamma)。对原文的正整数输入，γ=μ₁μ₂ 严格为正。 -/
+/-- §3.3，式 (3.10)。对原文的正整数输入，γ=μ₁μ₂ 严格为正。 -/
 theorem gamma_pos {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i) :
     0 < gamma w := by
   obtain ⟨h1,h2⟩ := reciprocal_moments_pos (k m) (h w) (spacing w hm hw).1
