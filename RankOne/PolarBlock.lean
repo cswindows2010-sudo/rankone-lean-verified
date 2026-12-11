@@ -2,7 +2,7 @@ import RankOne.Polar
 import RankOne.PolarDeficit
 import RankOne.KeyData
 
-/-! 附录 A 第二步，把每个真实对角块的极分解拼回论文的同一个块矩阵。 -/
+/-! 附录 A 第 1 步 (b)，把每个真实对角块的极分解拼回论文的同一个块矩阵。 -/
 noncomputable section
 open Matrix
 open scoped BigOperators Matrix MatrixOrder
@@ -12,7 +12,7 @@ open RankOne.PolarDeficit
 variable {n : ℕ}
 abbrev Full (n : ℕ) := Forms.Mat (Fin n × Fin 3)
 
-/-- 附录 A，第二步。右乘块对角正交矩阵的转置，只在每个块的右侧乘相应的三阶矩阵。 -/
+/-- 附录 A 第 1 步 (b)。右乘块对角正交矩阵的转置，只在每个块的右侧乘相应的三阶矩阵。 -/
 theorem block_packed_right (Y : Full n) (Q : Fin n → MatrixBridge.O3) (i j : Fin n) :
     block (Y*(AppendixBlock.pack Q).transpose) i j = block Y i j*(Q j).1.transpose := by
   classical
@@ -24,7 +24,7 @@ theorem block_packed_right (Y : Full n) (Q : Fin n → MatrixBridge.O3) (i j : F
     simp [AppendixBlock.pack, Matrix.transpose_apply, Ne.symm hkj]
   · simp
 
-/-- 附录 A，第二步。每个可行 Y 都有一组极分解正交块，使 V=YQᵀ 的对角块半正定并满足两个误差界。 -/
+/-- 附录 A 第 1 步 (b)。每个可行 Y 都有一组极分解正交块，使 V=YQᵀ 的对角块半正定并满足两个误差界。 -/
 theorem exists_polar_blocks (Y : Full n) (hY : Y.transpose*Y=1) :
     ∃ Q : Fin n → MatrixBridge.O3,
       let V := Y*(AppendixBlock.pack Q).transpose
@@ -54,7 +54,7 @@ theorem exists_polar_blocks (Y : Full n) (hY : Y.transpose*Y=1) :
     exact hp i
   exact ⟨Q,hV,hpos,block_remainder_bounds V hV hpos⟩
 
-/-- 附录 A，第二步。论文中 R 的对角块部分范数等于逐块平方求和后开方。 -/
+/-- 附录 A 第 1 步 (b)。论文中 R 的对角块部分范数等于逐块平方求和后开方。 -/
 theorem diagPart_norm (V : Full n) :
     AppendixKey.frob (AppendixKey.diagPart (V-1)) =
       Real.sqrt (∑ i, frobSq (block V i i-1)) := by

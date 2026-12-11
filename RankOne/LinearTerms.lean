@@ -8,7 +8,7 @@ open scoped BigOperators Matrix
 noncomputable section
 variable {n : ℕ}
 
-/-- 附录 A 第一步。逐项估计实际梯度与对角块的内积，保留原文系数 4L³。 -/
+/-- 附录 A 第 1 步 (a)。逐项估计实际梯度与对角块的内积，保留原文系数 4L³。 -/
 theorem diagonal_error (t u : Fin n → ℝ) (L T : ℝ) (Q : Fin n → MatrixBridge.O3)
     (R : M n) (hL : 16 ≤ L) (hn : 3*(n:ℝ) ≤ L) (hT : L^20 ≤ T)
     (hu : ∀ i, 0 ≤ u i) (huL : ∀ i, u i ≤ L) (hs : ∀ i j, i ≠ j → |t i-t j|⁻¹ ≤ L) :
@@ -46,7 +46,7 @@ theorem diagonal_error (t u : Fin n → ℝ) (L T : ℝ) (Q : Fin n → MatrixBr
       mul_le_mul_of_nonneg_left (LinearBasic.entry_sum _) (by positivity)
     _ ≤ _ := by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right hc (Real.sqrt_nonneg _)
 
-/-- 附录 A 第一步。将一般二次余项界用于原文 a 与 Qb，得到系数 2L³。 -/
+/-- 附录 A 第 1 步 (a)。将一般二次余项界用于原文 a 与 Qb，得到系数 2L³。 -/
 theorem quadratic_error (t u : Fin n → ℝ) (L T : ℝ) (Q : Fin n → MatrixBridge.O3)
     (R : M n) (hL : 16 ≤ L) (hn : 3*(n:ℝ) ≤ L) (hT : L^20 ≤ T)
     (hu : ∀ i, 0 ≤ u i) (huL : ∀ i, u i ≤ L) (hs : ∀ i j, i ≠ j → |t i-t j|⁻¹ ≤ L) :

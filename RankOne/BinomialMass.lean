@@ -14,7 +14,7 @@ theorem mass (k : ℕ) : (∑ j : Fin (k+1), |d k j.val|) = (2:ℝ)^k := by
   simp_rw [habs]
   exact_mod_cast hs
 
-/-- §3.1 事实 (c)、§3.2 命题 1：锁定配置逐点等于簇符号乘原稿中 dⱼ 的正负号。 -/
+/-- §3.1 事实 (c)、§3.2 命题 3.2：锁定配置逐点等于簇符号乘原稿中 dⱼ 的正负号。 -/
 theorem locked_sign_d {m : ℕ} (w : Fin m → ℕ) (s : Fin m → Bool)
     (i : Fin m) (j : J m) :
     locked w s (i,j) = if 0 ≤ d (k m) j.val then s i else !(s i) := by

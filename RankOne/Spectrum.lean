@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! §5–6. 坐标 `(i,s)` 表示第 `i` 个点的第 `s` 个块内坐标，`s=0,1,2`。 -/
+/-! §4.1、§5. 坐标 `(i,s)` 表示第 `i` 个点的第 `s` 个块内坐标，`s=0,1,2`。 -/
 
 namespace RankOne.Spectrum
 
@@ -31,7 +31,7 @@ def a (t u : ι → ℝ) (T : ℝ) (p : ι × Fin 3) : ℝ :=
 def b (u : ι → ℝ) (p : ι × Fin 3) : ℝ :=
   if p.2 = 0 then u p.1 else 0
 
-/-- §6，第五步。第 5 节的 L 与 T 界使不同块的中心距离严格大于 4L。 -/
+/-- §4，定理 1.1 的实例条件。§4.1 和式 (5.1) 所给的 L 与 T 界使不同块的中心距离严格大于 4L。 -/
 theorem center_separation {L T : ℝ} (hL : 16 ≤ L) (hT : L ^ 20 ≤ T)
     (t : ι → ℝ) (ht : Function.Injective t)
     (hgap : ∀ i j, i ≠ j → |t i - t j|⁻¹ ≤ L) (i j : ι) (hij : i ≠ j) :
@@ -53,7 +53,7 @@ theorem center_separation {L T : ℝ} (hL : 16 ≤ L) (hT : L ^ 20 ≤ T)
     _ < T * |t i - t j| := mul_lt_mul_of_pos_right (hlt.trans_le (hpow.trans hT)) hd
     _ = |T * t i - T * t j| := by rw [← mul_sub, abs_mul, abs_of_pos hTp]
 
-/-- §6，第五步。相距超过 4L 的中心配上正步长后，所有三元组中的值互不相同。 -/
+/-- §5，定理 1.1 的实例条件。相距超过 4L 的中心配上正步长后，所有三元组中的值互不相同。 -/
 theorem separated_blocks {L : ℝ} (hL : 0 ≤ L) (z d : ι → ℝ)
     (hd : ∀ i, 0 < d i) (hbound : ∀ i, d i ≤ L)
     (hsep : ∀ i j, i ≠ j → 4 * L < |z i - z j|) :
@@ -80,7 +80,7 @@ theorem separated_blocks {L : ℝ} (hL : 0 ≤ L) (z d : ι → ℝ)
     have hz : |z i - z j| ≤ 4 * L := abs_le.mpr ⟨by linarith, by linarith⟩
     exact (not_lt_of_ge hz) (hsep i j hij)
 
-/-- §6，第五步。H 与 K 的各自全部对角元均两两不同。 -/
+/-- §5，定理 1.1 的实例条件。H 与 K 的各自全部对角元均两两不同。 -/
 theorem distinct_diagonals {L T : ℝ} (hL : 16 ≤ L) (hT : L ^ 20 ≤ T)
     (t u : ι → ℝ) (ht : Function.Injective t) (hu : ∀ i, 0 < u i)
     (hub : ∀ i, u i ≤ L) (hgap : ∀ i j, i ≠ j → |t i - t j|⁻¹ ≤ L) :
@@ -97,7 +97,7 @@ theorem distinct_diagonals {L T : ℝ} (hL : 16 ≤ L) (hT : L ^ 20 ≤ T)
       separated_blocks (show 0 ≤ L by linarith) (fun i => -(T * t i)) (fun _ => 1)
         (by intro i; norm_num) (by intro i; linarith) hneg
 
-/-- §6，第五步。外积中有一个非零元素，所取的一阶子矩阵与上界共同给出秩一。 -/
+/-- §5，定理 1.1 的实例条件。外积中有一个非零元素，所取的一阶子矩阵与上界共同给出秩一。 -/
 theorem outer_rank_one {κ : Type*} [Fintype κ] (v w : κ → ℝ) (i j : κ)
     (hv : v i ≠ 0) (hw : w j ≠ 0) : (Matrix.vecMulVec v w).rank = 1 := by
   classical
@@ -115,7 +115,7 @@ theorem outer_rank_one {κ : Type*} [Fintype κ] (v w : κ → ℝ) (i j : κ)
   rw [hminor] at hle
   exact le_antisymm (Matrix.rank_vecMulVec_le v w) hle
 
-/-- §6，第五步。原文构造的 a、b 都有正的首分量，因此 abᵀ 的秩恰为一。 -/
+/-- §5，定理 1.1 的实例条件。原文构造的 a、b 都有正的首分量，因此 abᵀ 的秩恰为一。 -/
 theorem constructed_rank_one [Nonempty ι] (t u : ι → ℝ) (T : ℝ) (hu : ∀ i, 0 < u i) :
     (Matrix.vecMulVec (a t u T) (b u)).rank = 1 := by
   classical

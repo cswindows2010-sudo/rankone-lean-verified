@@ -26,14 +26,14 @@ noncomputable def Qminus : M3 := !![-1, 0, 0; 0, 0, 1; 0, 1, 0]
 noncomputable def Qplus : M3 :=
   !![-1/2, 0, -Real.sqrt 3 / 2; 0, 1, 0; Real.sqrt 3 / 2, 0, -1/2]
 
-/-- §4，引理 3 的迹展开。右下四个元素的平方系数分别是 1、2、2、4。 -/
+/-- §4.3，引理 4.1 的迹展开。右下四个元素的平方系数分别是 1、2、2、4。 -/
 theorem phi_entries (Q : M3) :
     phi Q = Q 1 1 ^ 2 + 2 * Q 1 2 ^ 2 + 2 * Q 2 1 ^ 2 +
       4 * Q 2 2 ^ 2 + 4 * Q 0 0 := by
   simp [phi, C, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.diagonal,
     Matrix.transpose_apply, Fin.sum_univ_succ] <;> ring
 
-/-- §4，引理 3(ii)。文中两个显式矩阵都正交，势为零，并分别编码负号和正号。 -/
+/-- §4.3，引理 4.1(ii)。文中两个显式矩阵都正交，势为零，并分别编码负号和正号。 -/
 theorem template_endpoints :
     Orthogonal Qminus ∧ Orthogonal Qplus ∧ phi Qminus = 0 ∧ phi Qplus = 0 ∧
       v Qminus = -1 ∧ v Qplus = 1 := by
@@ -56,14 +56,14 @@ theorem template_endpoints :
     4*(-1:ℝ)+3 = -1 ∧ 4*(-1/2:ℝ)+3 = 1
   norm_num
 
-/-- §4，引理 3(i) 的平方比较。当右端非负时，平方上界推出原数的上界。 -/
+/-- §4.3，引理 4.1(i) 的平方比较。当右端非负时，平方上界推出原数的上界。 -/
 private theorem le_of_square_bound {r t : ℝ} (ht : 0 ≤ t) (h : r^2 ≤ t^2) :
     r ≤ t := by
   by_contra! hb
   have hp := mul_pos (sub_pos.mpr hb) (show 0 < r + t by linarith)
   nlinarith only [h, hp]
 
-/-- §4，引理 3(i) 的二维代数估计。右下块奇异值为 1、y 且 y≤1/2 时的迹下界。 -/
+/-- §4.3，引理 4.1(i) 的二维代数估计。右下块奇异值为 1、y 且 y≤1/2 时的迹下界。 -/
 private theorem weighted_lower {a b c d y : ℝ} (hy : 0 ≤ y) (hy' : y ≤ 1/2)
     (ha : a^2 ≤ 1) (hs : a^2+b^2+c^2+d^2 = 1+y^2)
     (hdet : a*d-b*c = y ∨ a*d-b*c = -y) :
@@ -91,7 +91,7 @@ private theorem weighted_lower {a b c d y : ℝ} (hy : 0 ≤ y) (hy' : y ≤ 1/2
       (show 0 ≤ |d|+y by linarith [abs_nonneg d])
     nlinarith only [hs, hp, ha, sq_abs d]
 
-/-- §4，引理 3(i) 的坐标形式。四个行列内积恒等式推出原文的距离平方界。 -/
+/-- §4.3，引理 4.1(i) 的坐标形式。四个行列内积恒等式推出原文的距离平方界。 -/
 private theorem coordinate_bound {x u w a b c d : ℝ}
     (hr : x^2+u^2+w^2 = 1) (hc₁ : u^2+a^2+c^2 = 1)
     (hc₂ : w^2+b^2+d^2 = 1) (hc₃ : u*w+a*b+c*d = 0) :
@@ -132,7 +132,7 @@ private theorem coordinate_bound {x u w a b c d : ℝ}
           (by nlinarith only [hs]) (by simpa using hor.symm)
       nlinarith only [hw, hp, sq_nonneg (2*x+1)]
 
-/-- §4，引理 3(i)。任意三阶实正交矩阵的势至少是编码值到闭区间距离平方的十六分之一。 -/
+/-- §4.3，引理 4.1(i)。任意三阶实正交矩阵的势至少是编码值到闭区间距离平方的十六分之一。 -/
 theorem template_distance_bound (Q : M3) (hQ : Orthogonal Q) :
     (Metric.infDist (v Q) (Set.Icc (-1 : ℝ) 1))^2 / 16 ≤ phi Q := by
   have hcol : Q.transpose * Q = 1 := hQ
@@ -154,7 +154,7 @@ theorem template_distance_bound (Q : M3) (hQ : Orthogonal Q) :
       simpa [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_succ, Matrix.one_apply,
         pow_two, add_assoc] using h
 
-/-- §4，编码值范围。三阶正交矩阵的左上角属于闭单位区间，所以编码值的绝对值至多为 7。 -/
+/-- §4.3，编码值范围。三阶正交矩阵的左上角属于闭单位区间，所以编码值的绝对值至多为 7。 -/
 theorem abs_v_le (Q : M3) (hQ : Orthogonal Q) : |v Q| ≤ 7 := by
   have he := congrArg (fun M : M3 => M 0 0) hQ
   change (fun M : M3 => M 0 0) (Q.transpose * Q) = (fun M : M3 => M 0 0) 1 at he
@@ -165,7 +165,7 @@ theorem abs_v_le (Q : M3) (hQ : Orthogonal Q) : |v Q| ≤ 7 := by
   rw [v, abs_le]
   constructor <;> linarith
 
-/-- §4、§5，截断与距离。到闭单位区间的距离等于实数与其截断值之差的绝对值。 -/
+/-- §4、§4.3，截断与距离。到闭单位区间的距离等于实数与其截断值之差的绝对值。 -/
 theorem dist_eq_abs_sub_clamp (x : ℝ) :
     Metric.infDist x (Set.Icc (-1 : ℝ) 1) = |x-max (-1) (min 1 x)| := by
   let z : ℝ := max (-1) (min 1 x)

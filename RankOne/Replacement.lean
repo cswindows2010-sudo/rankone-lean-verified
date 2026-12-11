@@ -1,6 +1,6 @@
 import RankOne.GradientBlock
 
-/-! 附录 A 第四步的 MM0 误差界。使用真实梯度块的两个秩一项直接计算。 -/
+/-! 附录 A 第 2 步的式 (A.6)。使用真实梯度块的两个秩一项直接计算。 -/
 namespace RankOne.AppendixError
 
 open scoped BigOperators Matrix
@@ -11,13 +11,13 @@ variable {n : ℕ}
 
 private def amp (t u : Fin n → ℝ) (T : ℝ) (i : Fin n) : ℝ := Spectrum.a t u T (i,0)
 
-/-- 附录 A 第四步。三阶正交块的首列平方和为 1。 -/
+/-- 附录 A 第 2 步。三阶正交块的首列平方和为 1。 -/
 private theorem col_norm (q : MatrixBridge.O3) : ∑ r, (q.1 r 0)^2 = 1 := by
   have h : q.1.transpose * q.1 = 1 := q.2
   simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply_eq, pow_two] using
     congrArg (fun A : Template.M3 => A 0 0) h
 
-/-- 附录 A 第四步。直接展开 G 块的范数，交叉项只涉及两个正交块的首元素。 -/
+/-- 附录 A 第 2 步。直接展开 G 块的范数，交叉项只涉及两个正交块的首元素。 -/
 private theorem G_sq (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3) (i j : Fin n) :
     (∑ r, ∑ s, (G t u T Q i j r s)^2) =
       (amp t u T i)^2 * (u j)^2 + (amp t u T j)^2 * (u i)^2 -
@@ -35,7 +35,7 @@ private theorem G_sq (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge
   norm_num [Fin.sum_univ_succ] at hi hj ⊢
   linear_combination (amp t u T j)^2*(u i)^2*hi + (amp t u T i)^2*(u j)^2*hj
 
-/-- 附录 A 第四步。两个首分量从 2 变化至多 e 时，乘积相对 4 的误差至多 5e。 -/
+/-- 附录 A 第 2 步。两个首分量从 2 变化至多 e 时，乘积相对 4 的误差至多 5e。 -/
 private theorem amp_product {a b e : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hb' : b ≤ 3)
     (hea : a-2 ≤ e) (heb : b-2 ≤ e) : |a*b-4| ≤ 5*e := by
   have h₁ : 0 ≤ (a-2)*b := mul_nonneg (by linarith) (by linarith)
@@ -43,7 +43,7 @@ private theorem amp_product {a b e : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hb' : b
   rw [abs_of_nonneg (by nlinarith [h₁] : 0 ≤ a*b-4)]
   linarith
 
-/-- 附录 A 第四步。把三个系数误差乘回电量与首坐标，控制一个块的范数平方差。 -/
+/-- 附录 A 第 2 步。把三个系数误差乘回电量与首坐标，控制一个块的范数平方差。 -/
 private theorem single_error {a b v w x y L e : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b)
     (ha' : a ≤ 3) (hb' : b ≤ 3) (hea : a-2 ≤ e) (heb : b-2 ≤ e)
     (hv : 0 ≤ v) (hw : 0 ≤ w) (hvL : v ≤ L) (hwL : w ≤ L)
@@ -75,7 +75,7 @@ private theorem single_error {a b v w x y L e : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ 
   have h₂ := abs_add_le ((a^2-4)*w^2) ((b^2-4)*v^2)
   linarith
 
-/-- 附录 A 第四步，式 MM0。对实际 a、b、Q 和点数据证明原文的 8L¹²/T² 替换误差。 -/
+/-- 附录 A 第 2 步，式 (A.6)。对实际 a、b、Q 和点数据证明原文的 8L¹²/T² 替换误差。 -/
 theorem replacement (t u : Fin n → ℝ) (L T : ℝ) (Q : Fin n → MatrixBridge.O3)
     (hL : 16 ≤ L) (hn : 3*(n:ℝ) ≤ L) (hT : L^20 ≤ T) (hu : ∀ i, 0 ≤ u i)
     (huL : ∀ i, u i ≤ L) (hs : ∀ i j, i ≠ j → |t i-t j|⁻¹ ≤ L) :

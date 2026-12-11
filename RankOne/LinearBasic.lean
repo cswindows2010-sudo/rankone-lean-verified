@@ -10,11 +10,11 @@ abbrev M (n : ℕ) := Matrix (I n) (I n) ℝ
 def frob {n : ℕ} (A : M n) := Real.sqrt (∑ p, ∑ q, (A p q)^2)
 variable {n : ℕ}
 
-/-- 附录 A 第一步。Frobenius 范数的平方是所有元素的平方和。 -/
+/-- 附录 A 第 1 步 (a)。Frobenius 范数的平方是所有元素的平方和。 -/
 theorem frob_sq (A : M n) : frob A ^ 2 = ∑ p, ∑ q, (A p q)^2 :=
   Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
 
-/-- 附录 A 第一步。三阶块坐标总数为 3N，两重求和的绝对值和至多是 3N 倍的 Frobenius 范数。 -/
+/-- 附录 A 第 1 步 (a)。三阶块坐标总数为 3N，两重求和的绝对值和至多是 3N 倍的 Frobenius 范数。 -/
 theorem entry_sum (R : M n) :
     (∑ p, ∑ q, |R p q|) ≤ (3*(n:ℝ)) * frob R := by
   have h := Real.sum_mul_le_sqrt_mul_sqrt (Finset.univ : Finset (I n × I n))
@@ -25,7 +25,7 @@ theorem entry_sum (R : M n) :
   simpa [Fintype.sum_prod_type, sq_abs, frob, hcard, Real.sqrt_sq (by positivity : 0 ≤ 3*(n:ℝ)), mul_comm]
     using h
 
-/-- 附录 A 第一步。对同一列用 2|xy|≤x²+y²，求和得到二次余项的 Frobenius 范数界。 -/
+/-- 附录 A 第 1 步 (a)。对同一列用 2|xy|≤x²+y²，求和得到二次余项的 Frobenius 范数界。 -/
 theorem quadratic_error_general (a b : I n → ℝ) (R : M n) (L : ℝ) (hL : 0 ≤ L)
     (ha : ∀ i, |a i| ≤ L) (hb : ∀ i, |b i| ≤ L) :
     |a ⬝ᵥ ((R*Rᵀ) *ᵥ b)| ≤ (3*(n:ℝ))*L^2*(frob R)^2 := by

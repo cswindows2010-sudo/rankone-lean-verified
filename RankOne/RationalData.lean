@@ -1,6 +1,6 @@
 import RankOne.InstanceData
 
-/-! §3、§5、§6 的归约输出。每个条目在实数中的值确实是某个有理数的像。 -/
+/-! §3、§4.1、§5 的归约输出。每个条目在实数中的值确实是某个有理数的像。 -/
 noncomputable section
 open scoped BigOperators Matrix
 namespace RankOne.RationalData
@@ -15,7 +15,7 @@ private theorem abs_mem {x : ℝ} (h : x ∈ F) : |x| ∈ F := by
   · simpa [abs_of_nonneg hx] using h
   · simpa [abs_of_neg hx] using F.neg_mem h
 
-/-- §3，§5，分段公式。在两支都属于有理数子域时，按条件选出的值仍在该子域中。 -/
+/-- §3、§4.1，分段公式。在两支都属于有理数子域时，按条件选出的值仍在该子域中。 -/
 private theorem ite_mem {p : Prop} [Decidable p] {a b : ℝ} (ha : a ∈ F) (hb : b ∈ F) :
     (if p then a else b) ∈ F := by split <;> assumption
 
@@ -39,7 +39,7 @@ local macro "qclose" : tactic => `(tactic|
 
 /-- §3，点与第一步门槛。整数权重产生的每个 t、u 以及 θ 都属于有理数子域。 -/
 private theorem cluster_values {m : ℕ} (w : Fin m → ℕ) :
-    (∀ p, t w p ∈ F) ∧ (∀ p, u w p ∈ F) ∧ theta w ∈ F := by
+    (∀ p, t w p ∈ F) ∧ (∀ p, u w p ∈ F) ∧ theta w ∈ F ∧ delta w ∈ F := by
   have natQ (a : ℕ) : (a:ℝ) ∈ F := natCast_mem F a
   have hh : h w ∈ F := F.div_mem F.one_mem
     (F.mul_mem (F.mul_mem (F.pow_mem (natQ 2) _) (natQ _)) (natQ _))
@@ -60,9 +60,19 @@ private theorem cluster_values {m : ℕ} (w : Fin m → ℕ) :
       (F.sum_mem (fun j _ => F.sum_mem (fun l _ => ite_mem (hkern (i,j) (i,l)) F.zero_mem))))
   have hs : sumSq w ∈ F := F.sum_mem (fun i _ => F.pow_mem (natQ (w i)) 2)
   exact ⟨ht,hu,F.add_mem (F.sub_mem hbase (F.mul_mem (F.div_mem hg (natQ 2)) hs))
-    (F.div_mem hg (natQ 4))⟩
+    (F.div_mem hg (natQ 4)), F.div_mem hg (natQ 8)⟩
 
-/-- §5，式 (CT)。在点、正电量及 T 为有理数时，矩阵目标中的常数 C_T 也为有理数。 -/
+/-- Appendix B, Lemma B.1 (rationality). The points and the two gap
+parameters are rational for every natural-number input. -/
+theorem rational_sign_data {m : ℕ} (w : Fin m → ℕ) :
+    (∀ p, Representable (t w p)) ∧ (∀ p, Representable (u w p)) ∧
+      Representable (theta w) ∧ Representable (delta w) := by
+  obtain ⟨ht, hu, hθ, hδ⟩ := cluster_values w
+  exact ⟨fun p => RingHom.mem_fieldRange.mp (ht p),
+    fun p => RingHom.mem_fieldRange.mp (hu p), RingHom.mem_fieldRange.mp hθ,
+    RingHom.mem_fieldRange.mp hδ⟩
+
+/-- §4，式 (4.13)。在点、正电量及 T 为有理数时，矩阵目标中的常数 C_T 也为有理数。 -/
 private theorem offset_mem {n : ℕ} (u t : Fin n → ℝ) (T : ℝ) (hu : ∀ i, u i ∈ F)
     (ht : ∀ i, t i ∈ F) (hT : T ∈ F) : MatrixBridge.offset u t T ∈ F := by
   classical
@@ -71,7 +81,7 @@ private theorem offset_mem {n : ℕ} (u t : Fin n → ℝ) (T : ℝ) (hu : ∀ i
     Matrix.diagonal]
   qclose <;> first | exact hu _ | exact ht _
 
-/-- §3、§5、§6，归约的有理输出。列出重编后的 t、u、矩阵 H、K、向量 a、b 及门槛 τ 的每个有理数见证。 -/
+/-- §3、§4.1、§5，归约的有理输出。列出重编后的 t、u、矩阵 H、K、向量 a、b 及门槛 τ 的每个有理数见证。 -/
 theorem rational_outputs {m : ℕ} (w : Fin m → ℕ) :
     let t := Reindex.flatT w
     let u := Reindex.flatU w
@@ -83,7 +93,7 @@ theorem rational_outputs {m : ℕ} (w : Fin m → ℕ) :
     (∀ i, Representable (Spectrum.b u i)) ∧ Representable (Instance.tau w) := by
   classical
   dsimp only
-  obtain ⟨h₁,h₂,hθ⟩ := cluster_values w
+  obtain ⟨h₁,h₂,hθ,_⟩ := cluster_values w
   have ht (i) : Reindex.flatT w i ∈ F := h₁ _
   have hu (i) : Reindex.flatU w i ∈ F := h₂ _
   have hT : Instance.T w ∈ F := F.intCast_mem _
@@ -107,6 +117,7 @@ theorem rational_outputs {m : ℕ} (w : Fin m → ℕ) :
     exact rep (ite_mem (hu i.1) F.zero_mem)
   · exact rep (F.add_mem hC (F.div_mem hθ (F.mul_mem (natCast_mem F 2) (F.pow_mem hT 2))))
 
+#print axioms rational_sign_data
 #print axioms rational_outputs
 
 end RankOne.RationalData

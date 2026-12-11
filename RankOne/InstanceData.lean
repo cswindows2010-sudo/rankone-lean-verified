@@ -3,19 +3,19 @@ import RankOne.Points
 import RankOne.Reindex
 import RankOne.AppendixData
 
-/-! §6 的具体矩阵实例。L 采用原文允许的一个显式整数上界。 -/
+/-! §5 的具体矩阵实例。L 采用原文允许的一个显式整数上界。 -/
 namespace RankOne.Instance
 
 open scoped BigOperators
 open RankOne
 noncomputable section
 
-/-- §5，矩阵数据。把维数、坐标、正电量和间距倒数的上界相加再取整。 -/
+/-- §4.1，矩阵数据。把维数、坐标、正电量和间距倒数的上界相加再取整。 -/
 def dataBound {n : ℕ} (u t : Fin n → ℝ) : ℝ :=
   (⌈16 + 3 * (n : ℝ) + (∑ i, |t i|) + (∑ i, |u i|) +
     (∑ i, ∑ j, |t i - t j|⁻¹)⌉ : ℤ)
 
-/-- §5，L 的取法。给出的整数同时界住原文所列的五类量。 -/
+/-- §4.1，L 的取法。给出的整数同时界住原文所列的五类量。 -/
 theorem dataBound_spec {n : ℕ} (u t : Fin n → ℝ) :
     16 ≤ dataBound u t ∧ 3 * (n : ℝ) ≤ dataBound u t ∧
       (∀ i, |t i| ≤ dataBound u t) ∧ (∀ i, u i ≤ dataBound u t) ∧
@@ -51,7 +51,7 @@ def C {m : ℕ} (w : Fin m → ℕ) := MatrixBridge.offset (Reindex.flatU w) (Re
 def optimum {m : ℕ} (w : Fin m → ℕ) := MatrixBridge.matrixOpt (Reindex.flatU w) (Reindex.flatT w) (T w)
 def tau {m : ℕ} (w : Fin m → ℕ) := Composition.threshold (C w) (Clusters.theta w) (T w)
 
-/-- §1、§6，最优值的含义。该构造的下确界由一个满足 YᵀY=I 的实矩阵取到。 -/
+/-- §1、§5，最优值的含义。该构造的下确界由一个满足 YᵀY=I 的实矩阵取到。 -/
 theorem optimum_attained {m : ℕ} (w : Fin m → ℕ) :
     ∃ Y : Forms.Mat (Fin (Reindex.flatN m) × Fin 3), Y.transpose * Y = 1 ∧
       Forms.formOne (Spectrum.H (Reindex.flatT w) (Reindex.flatU w) (T w))
@@ -74,12 +74,12 @@ theorem optimum_attained {m : ℕ} (w : Fin m → ℕ) :
   rw [hvalue]
   exact (Forms.form_one_attained _ _ _ _).1
 
-/-- §5，命题 4。保留实际正交与块正交问题以及常数 L²⁰/T³ 的精确估计。 -/
+/-- §4.5，命题 4.2。保留实际正交与块正交问题以及常数 L²⁰/T³ 的精确估计。 -/
 def AppendixEstimate {m : ℕ} (w : Fin m → ℕ) : Prop :=
   |optimum w - C w - MatrixBridge.blockOpt (Reindex.flatU w) (Reindex.flatT w) (T w)| ≤
     L w ^ 20 / T w ^ 3
 
-/-- §6，条件版总定理。对附件的整数输入构造矩阵，明确列出尚依赖的命题 1、2、4。 -/
+/-- §5，条件版总定理。对附件的整数输入构造矩阵，明确列出尚依赖的命题 3.2、3.4、4.2。 -/
 theorem reduction_of_estimates {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i)
     (hlock : Clusters.Locking w) (hpair : Clusters.PairEstimate w) (hA : AppendixEstimate w) :
     Clusters.Partitions w ↔ optimum w ≤ tau w := by
@@ -100,7 +100,7 @@ theorem reduction_of_estimates {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw 
     (Clusters.delta w) (Clusters.theta w) (Clusters.energyMin w) (C w) (optimum w)
     h16 hδ hgap h5
 
-/-- §6，第五步。由原始整数输入直接得到两组对角元互异以及线性项系数矩阵的秩一性质。 -/
+/-- §5，定理 1.1 的实例条件。由原始整数输入直接得到两组对角元互异以及线性项系数矩阵的秩一性质。 -/
 theorem instance_spectrum_rank {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i) :
     let t := Reindex.flatT w
     let u := Reindex.flatU w

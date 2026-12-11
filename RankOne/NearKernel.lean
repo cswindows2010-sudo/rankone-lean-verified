@@ -14,7 +14,7 @@ def pole (n : ℕ) (x g : ℝ) (p : ℕ) (y : ℝ) : ℝ :=
 private def denom (b : ℕ) (x g y : ℝ) : ℝ :=
   ∏ j ∈ Finset.range b, (y-x-(j:ℝ)*g)
 
-/-- §3.3，命题 2：等距节点的分母乘积导数等于乘积乘以倒数的和。 -/
+/-- §3.3，命题 3.4：等距节点的分母乘积导数等于乘积乘以倒数的和。 -/
 private theorem denom_deriv (b : ℕ) (x g y : ℝ)
     (hy : ∀ j < b, y-x-(j:ℝ)*g ≠ 0) :
     HasDerivAt (denom b x g) (denom b x g y *
@@ -33,7 +33,7 @@ private theorem denom_deriv (b : ℕ) (x g y : ℝ)
         Finset.prod_range_succ _ _, Finset.sum_range_succ, mul_one]
       exact alg _ _ _ hp
 
-/-- §3.3，命题 2：二次倒数核等于一次倒数核乘以所有无权距离倒数之和。 -/
+/-- §3.3，命题 3.4：二次倒数核等于一次倒数核乘以所有无权距离倒数之和。 -/
 theorem square_pole (n : ℕ) (x g y : ℝ) (hg : 0 < g) (hy : x+(n:ℝ)*g < y) :
     pole n x g 2 y = pole n x g 1 y *
       ∑ j ∈ Finset.range (n+1), (y-x-(j:ℝ)*g)⁻¹ := by
@@ -77,7 +77,7 @@ theorem square_pole (n : ℕ) (x g y : ℝ) (hg : 0 < g) (hy : x+(n:ℝ)*g < y) 
       exact neg_inj.mp he
     _ = _ := by field_simp [hD] <;> ring
 
-/-- §3.3，命题 2，式 inner：对带权倒数平方和精确分离 μ₁/y² 和两个极点和。 -/
+/-- §3.3，命题 3.4，式 (3.11)：对带权倒数平方和精确分离 μ₁/y² 和两个极点和。 -/
 theorem inner_exact {m : ℕ} (w : Fin m → ℕ) (i : Fin m) (y : ℝ)
     (hy : y ≠ 0) (hr : ∀ j : J m, r w j ≠ 0)
     (hs : ∀ j : J m, y - t w (i,j) ≠ 0) :
@@ -94,7 +94,7 @@ theorem inner_exact {m : ℕ} (w : Fin m → ℕ) (i : Fin m) (y : ℝ)
   simp only [P, t, pow_one]
   field_simp [hy, hr j, hdist] <;> ring
 
-/-- §3.3，命题 2：若每个近簇节点到 y 的距离至少为 y/2，则两种极点和满足原稿的两个界。 -/
+/-- §3.3，命题 3.4：若每个近簇节点到 y 的距离至少为 y/2，则两种极点和满足原稿的两个界。 -/
 theorem pole_bounds (n : ℕ) (x g y : ℝ) (hg : 0 < g) (hy : 0 < y)
     (hx : 0 ≤ x) (hnum : (n.factorial:ℝ)*g^n ≤ x^n)
     (hsep : ∀ j < n+1, y/2 ≤ y-x-(j:ℝ)*g) :
@@ -140,7 +140,7 @@ theorem pole_bounds (n : ℕ) (x g y : ℝ) (hg : 0 < g) (hy : 0 < y)
   rw [square_pole n x g y hg (by linarith), abs_mul, abs_of_nonneg hsum0]
   exact mul_le_mul hfirst hsum hsum0 (by positivity)
 
-/-- §3.3，命题 2：对固定的远点 y，去掉 μ₁/y² 后的余项至多为 5(k+1)2^(k+1)cᵢ^(k+2)/y^(k+2)。 -/
+/-- §3.3，命题 3.4：对固定的远点 y，去掉 μ₁/y² 后的余项至多为 5(k+1)2^(k+1)cᵢ^(k+2)/y^(k+2)。 -/
 theorem inner_error {m : ℕ} (w : Fin m → ℕ) (i : Fin m) (y : ℝ)
     (hh : 0 < h w) (hwidth : (k m:ℝ)*h w ≤ 1) (hf : ((k m).factorial:ℝ)*h w^(k m) ≤ 1)
     (hx : 1 ≤ c w i) (hy : 4*c w i ≤ y) :
@@ -213,7 +213,7 @@ theorem inner_error {m : ℕ} (w : Fin m → ℕ) (i : Fin m) (y : ℝ)
       rw [pow_add x n 2, pow_succ y (n+1)]
       field_simp [hy0.ne'] <;> ring
 
-/-- §3.3，命题 2，利用 k=4m 与簇编号间隔，吸收近簇的 cᵢ² 因子。 -/
+/-- §3.3，命题 3.4，利用 k=4m 与簇编号间隔，吸收近簇的 cᵢ² 因子。 -/
 theorem center_power_bound {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i)
     (i l : Fin m) (hil : i < l) :
     c w i^(k m+2)/c w l^(k m) ≤ h w^(2*k m+8) := by

@@ -29,7 +29,7 @@ def mu {m : ℕ} (w : Fin m → ℕ) (n : ℕ) : ℝ :=
   ∑ j : J m, d (k m) j.val / r w j ^ n
 def gamma {m : ℕ} (w : Fin m → ℕ) : ℝ := mu w 1 * mu w 2
 
-/-- §3.3，引理 2：帕斯卡递推将 k+1 阶带符号二项和写成两个平移的 k 阶和之差。 -/
+/-- §3.3，引理 3.3：帕斯卡递推将 k+1 阶带符号二项和写成两个平移的 k 阶和之差。 -/
 theorem binomial_shift (k : ℕ) (f : ℕ → ℝ) :
     ∑ j ∈ Finset.range (k+2), d (k+1) j * f j =
     (∑ j ∈ Finset.range (k+1), d k j * f j) -
@@ -50,7 +50,7 @@ theorem binomial_shift (k : ℕ) (f : ℕ → ℝ) :
   rw [hzero, ← hend]
   ring
 
-/-- §3.3，引理 2：等距节点的部分分式恒等式，保留原式的符号、阶乘及步长幂。 -/
+/-- §3.3，引理 3.3：等距节点的部分分式恒等式，保留原式的符号、阶乘及步长幂。 -/
 theorem partial_fraction (k : ℕ) (x g y : ℝ) (_hg : g ≠ 0)
     (hsep : ∀ j ∈ Finset.range (k+1), y ≠ x + (j : ℝ) * g) :
     (∑ j ∈ Finset.range (k+1), d k j / (y - x - (j : ℝ) * g)) =
@@ -110,18 +110,18 @@ def kernel {m : ℕ} (w : Fin m → ℕ) (q : Point m → ℝ) (a b : Point m) :
 def charge {m : ℕ} (w : Fin m → ℕ) (σ : Point m → Bool) (a : Point m) : ℝ :=
   u w a * (signZ (σ a) : ℝ)
 
-/-- §2，式 signenergy 的点对按簇内和跨簇分组。 -/
+/-- §2，式 (2.1) 的点对按簇内和跨簇分组。 -/
 def energy {m : ℕ} (w : Fin m → ℕ) (σ : Point m → Bool) : ℝ :=
   (∑ i : Fin m, pairs fun j j' : J m => kernel w (charge w σ) (i,j) (i,j')) +
   pairs (fun i l : Fin m => ∑ j : J m, ∑ j' : J m, kernel w (charge w σ) (i,j) (l,j'))
 
 def energies {m : ℕ} (w : Fin m → ℕ) : Finset ℝ := Finset.univ.image (energy w)
-/-- §2，式 signenergy：所有点的符号配置所产生的能量集合非空。 -/
+/-- §2，式 (2.1)：所有点的符号配置所产生的能量集合非空。 -/
 theorem energies_nonempty {m : ℕ} (w : Fin m → ℕ) : (energies w).Nonempty :=
   Finset.univ_nonempty.image _
 def energyMin {m : ℕ} (w : Fin m → ℕ) : ℝ := (energies w).min' (energies_nonempty w)
 
-/-- §2，式 signenergy：E* 是所有符号配置中实际取到的最小值。 -/
+/-- §2，式 (2.1)：E* 是所有符号配置中实际取到的最小值。 -/
 theorem energyMin_spec {m : ℕ} (w : Fin m → ℕ) :
     (∃ σ, energy w σ = energyMin w) ∧ (∀ σ, energyMin w ≤ energy w σ) := by
   classical
@@ -144,11 +144,11 @@ def sumSq {m : ℕ} (w : Fin m → ℕ) : ℝ := ∑ i, (w i : ℝ)^2
 def theta {m : ℕ} (w : Fin m → ℕ) : ℝ := E0 w - gamma w / 2 * sumSq w + gamma w / 4
 def delta {m : ℕ} (w : Fin m → ℕ) : ℝ := gamma w / 8
 
-/-- §3.2，命题 1 的精确陈述：每一组最优符号都属于锁定配置。 -/
+/-- §3.2，命题 3.2 的精确陈述：每一组最优符号都属于锁定配置。 -/
 def Locking {m : ℕ} (w : Fin m → ℕ) : Prop :=
   ∀ σ, energy w σ = energyMin w → ∃ s, σ = locked w s
 
-/-- §3.3，命题 2 的精确陈述：每个跨簇系数与 γ 相差至多 γ/(4W²)。 -/
+/-- §3.3，命题 3.4 的精确陈述：每个跨簇系数与 γ 相差至多 γ/(4W²)。 -/
 def PairEstimate {m : ℕ} (w : Fin m → ℕ) : Prop :=
   ∀ i l : Fin m, i < l → |pairCoeff w i l - gamma w| ≤ gamma w / (4 * (total w : ℝ)^2)
 
@@ -194,7 +194,7 @@ theorem step_bound_four {m : ℕ} (w : Fin m → ℕ) (hW : 0 < total w) :
       ring
     _ ≤ 1 := (div_le_iff₀ (by positivity)).mpr (by simpa using hreal)
 
-/-- §3.2，命题 1：将指定簇改成标准符号，其余簇保持原配置。 -/
+/-- §3.2，命题 3.2：将指定簇改成标准符号，其余簇保持原配置。 -/
 def repair {m : ℕ} (w : Fin m → ℕ) (σ : Point m → Bool) (i : Fin m) (p : Point m) : Bool :=
   if p.1 = i then locked w (fun _ => true) p else σ p
 
@@ -203,7 +203,7 @@ def inEnergy {m : ℕ} (w : Fin m → ℕ) (σ : Point m → Bool) (i : Fin m) :
 def lockedAt {m : ℕ} (w : Fin m → ℕ) (σ : Point m → Bool) (i : Fin m) : Prop :=
   ∃ b : Bool, ∀ j : J m, σ (i,j) = locked w (fun _ => b) (i,j)
 
-/-- §3.2，命题 1：给定原稿的簇内下降和跨簇上升估计，每一组最优符号都已锁定。 -/
+/-- §3.2，命题 3.2：给定原稿的簇内下降和跨簇上升估计，每一组最优符号都已锁定。 -/
 theorem locking_of_repair_bounds {m : ℕ} (w : Fin m → ℕ) (hW : 1 < total w)
     (hw : ∀ i, 0 < w i)
     (hin : ∀ σ i, ¬ lockedAt w σ i →
@@ -242,7 +242,7 @@ theorem locking_of_repair_bounds {m : ℕ} (w : Fin m → ℕ) (hW : 1 < total w
   obtain ⟨i,j⟩ := p
   simpa [locked] using hs i j
 
-/-- §3.3，命题 2：将原文两项误差和 (h4) 合并，得到 γ/(4W²) 的逐对误差。 -/
+/-- §3.3，命题 3.4：将原文两项误差和 (h4) 合并，得到 γ/(4W²) 的逐对误差。 -/
 theorem pairEstimate_of_two_errors {m : ℕ} (w : Fin m → ℕ)
     (hγ : 0 ≤ gamma w)
     (h4 : ((k m : ℝ)+2) * 2^(5*k m+8) * h w^8 ≤ 1 / (4*(total w : ℝ)^2))
@@ -279,12 +279,12 @@ theorem pairEstimate_of_two_errors {m : ℕ} (w : Fin m → ℕ)
   rw [div_eq_mul_inv]
   nlinarith
 
-/-- §3.4，式 Eformula，锁定配置的能量与划分和的平方的误差至多为 γ/8。 -/
+/-- §3.4，式 (3.12)，锁定配置的能量与划分和的平方的误差至多为 γ/8。 -/
 def EnergyFormula {m : ℕ} (w : Fin m → ℕ) : Prop :=
   ∀ s, |energy w (locked w s) - E0 w -
     gamma w / 2 * ((signedSum w s : ℝ)^2 - sumSq w)| ≤ gamma w / 8
 
-/-- §3.3，式 Es：每个锁定点的带符号电量为 wᵢsᵢPᵢⱼ。 -/
+/-- §3.3，式 (3.7)：每个锁定点的带符号电量为 wᵢsᵢPᵢⱼ。 -/
 theorem locked_charge {m : ℕ} (w : Fin m → ℕ) (s : Fin m → Bool) (p : Point m) :
     charge w (locked w s) p = (w p.1 : ℝ) * (signZ (s p.1) : ℝ) * P w p := by
   unfold charge u locked
@@ -292,10 +292,10 @@ theorem locked_charge {m : ℕ} (w : Fin m → ℕ) (s : Fin m → Bool) (p : Po
   · cases hs : s p.1 <;> simp [hp, hs, abs_of_nonneg hp, signZ]
   · cases hs : s p.1 <;> simp [hp, hs, abs_of_neg (lt_of_not_ge hp), signZ]
 
-/-- §3.3，式 Es：各簇符号平方恒为一。 -/
+/-- §3.3，式 (3.7)：各簇符号平方恒为一。 -/
 theorem sign_sq (x : Bool) : (signZ x : ℝ)^2 = 1 := by cases x <;> norm_num [signZ]
 
-/-- §3.3，式 Es：固定系数可以移出点对求和。 -/
+/-- §3.3，式 (3.7)：固定系数可以移出点对求和。 -/
 theorem pairs_scale {n : ℕ} (a : ℝ) (f : Fin n → Fin n → ℝ) :
     pairs (fun i j => a * f i j) = a * pairs f := by
   simp only [pairs, Finset.mul_sum]
@@ -305,7 +305,7 @@ theorem pairs_scale {n : ℕ} (a : ℝ) (f : Fin n → Fin n → ℝ) :
   intro j _
   split_ifs <;> simp
 
-/-- §3.3，式 Es：锁定配置的能量精确分解为 E₀ 与两两跨簇项之和。 -/
+/-- §3.3，式 (3.7)：锁定配置的能量精确分解为 E₀ 与两两跨簇项之和。 -/
 theorem energy_locked {m : ℕ} (w : Fin m → ℕ) (s : Fin m → Bool) :
     energy w (locked w s) = E0 w + pairs (fun i l : Fin m =>
       ((w i : ℝ) * (signZ (s i) : ℝ)) * ((w l : ℝ) * (signZ (s l) : ℝ)) *
@@ -331,7 +331,7 @@ theorem energy_locked {m : ℕ} (w : Fin m → ℕ) (s : Fin m → Bool) :
     funext i l
     simp only [hk, pairCoeff, Finset.mul_sum]
 
-/-- §3.4，命题 3：一般实数有限和的平方分为对角与两倍的严格三角项。 -/
+/-- §3.4，命题 3.5：一般实数有限和的平方分为对角与两倍的严格三角项。 -/
 theorem square_sum {n : ℕ} (a : Fin n → ℝ) :
     (∑ i, a i)^2 = (∑ i, (a i)^2) + 2 * pairs (fun i j => a i * a j) := by
   classical
@@ -352,7 +352,7 @@ theorem square_sum {n : ℕ} (a : Fin n → ℝ) :
       simp
     _ = _ := by rw [hswap]; change _ = _ + 2 * (∑ i, ∑ j, F i j); ring
 
-/-- §3.4，命题 3：有序点对误差的绝对值由同指标非负上界之和控制。 -/
+/-- §3.4，命题 3.5：有序点对误差的绝对值由同指标非负上界之和控制。 -/
 theorem pairs_abs_bound {n : ℕ} (f g : Fin n → Fin n → ℝ)
     (hb : ∀ i j, i < j → |f i j| ≤ g i j) : |pairs f| ≤ pairs g := by
   unfold pairs
@@ -364,7 +364,7 @@ theorem pairs_abs_bound {n : ℕ} (f g : Fin n → Fin n → ℝ)
   · simpa [hlt] using hb i j hlt
   · simp [hlt]
 
-/-- §3.4，命题 3：严格三角求和的差等于对应各项之差的和。 -/
+/-- §3.4，命题 3.5：严格三角求和的差等于对应各项之差的和。 -/
 theorem pairs_sub {n : ℕ} (a b : Fin n → Fin n → ℝ) :
     pairs a - pairs b = pairs (fun i j => a i j - b i j) := by
   simp only [pairs, ← Finset.sum_sub_distrib]
@@ -374,7 +374,7 @@ theorem pairs_sub {n : ℕ} (a b : Fin n → Fin n → ℝ) :
   intro j _
   split_ifs <;> simp
 
-/-- §3.2，引理 1，式 moment：k 阶带符号二项和消去所有次数小于 k 的单项式。 -/
+/-- §3.2，引理 3.1，式 (3.5)：k 阶带符号二项和消去所有次数小于 k 的单项式。 -/
 theorem vanishing_moment (k e : ℕ) (he : e < k) :
     ∑ j ∈ Finset.range (k+1), d k j * (j : ℝ)^e = 0 := by
   induction k generalizing e with
@@ -401,7 +401,7 @@ theorem vanishing_moment (k e : ℕ) (he : e < k) :
       (∑ j ∈ Finset.range (k+1), d k j * (j : ℝ)^a) * (e.choose a : ℝ)) e, low]
     simp
 
-/-- §3.2，引理 1，式 doublesum：次数和不超过 2k−2 的单项式被双重加权和消去。 -/
+/-- §3.2，引理 3.1，式 (3.6)：次数和不超过 2k−2 的单项式被双重加权和消去。 -/
 theorem vanishing_double_moment (k a b : ℕ) (hdeg : a+b+2 ≤ 2*k) :
     (∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range (k+1),
       (d k i * d k j) * (i : ℝ)^a * (j : ℝ)^b) = 0 := by
@@ -422,11 +422,11 @@ def lambda (k : ℕ) (z : Fin (k+1) → Bool) : ℝ :=
   pairs fun i j => d k i.val * d k j.val *
     ((signZ (z i) : ℝ) * (signZ (z j) : ℝ) - 1) / ((i.val : ℝ) - j.val)^2
 
-/-- §3.2，引理 1：常符号配置的 Λ 为零。 -/
+/-- §3.2，引理 3.1：常符号配置的 Λ 为零。 -/
 theorem lambda_constant (k : ℕ) (b : Bool) : lambda k (fun _ => b) = 0 := by
   cases b <;> simp [lambda, pairs, signZ]
 
-/-- §3.2，引理 1：乘上 (k!)² 后，Λ 的所有分母整除该因子，得到整数。 -/
+/-- §3.2，引理 3.1：乘上 (k!)² 后，Λ 的所有分母整除该因子，得到整数。 -/
 theorem factorial_sq_lambda_integer (k : ℕ) (z : Fin (k+1) → Bool) :
     ∃ v : ℤ, (k.factorial : ℝ)^2 * lambda k z = (v : ℝ) := by
   let D (j : Fin (k+1)) : ℤ := (-1 : ℤ)^j.val * (k.choose j.val : ℤ)
@@ -462,7 +462,7 @@ theorem factorial_sq_lambda_integer (k : ℕ) (z : Fin (k+1) → Bool) :
     field_simp [hgap] <;> ring
   · simp [hij]
 
-/-- §3.2，引理 1：Λ 一旦严格为正，就至少为 1/(k!)²。 -/
+/-- §3.2，引理 3.1：Λ 一旦严格为正，就至少为 1/(k!)²。 -/
 theorem lambda_gap_of_pos (k : ℕ) (z : Fin (k+1) → Bool) (hp : 0 < lambda k z) :
     1 / (k.factorial : ℝ)^2 ≤ lambda k z := by
   obtain ⟨v, hv⟩ := factorial_sq_lambda_integer k z
@@ -475,7 +475,7 @@ theorem lambda_gap_of_pos (k : ℕ) (z : Fin (k+1) → Bool) (hp : 0 < lambda k 
   rw [mul_comm, hv]
   exact hr
 
-/-- §3.2，引理 1，式 sos：若差商的加权双和消失，则对角导数的平方和给出 Λ 的精确值。 -/
+/-- §3.2，引理 3.1，式 (3.3)：若差商的加权双和消失，则对角导数的平方和给出 Λ 的精确值。 -/
 theorem sos_of_double_sum (k : ℕ) (z : Fin (k+1) → Bool) (p : Polynomial ℝ)
     (hp : ∀ i : Fin (k+1), p.eval (i.val : ℝ) = (signZ (z i) : ℝ))
     (hD : (∑ i : Fin (k+1), ∑ j : Fin (k+1),
@@ -517,7 +517,7 @@ theorem sos_of_double_sum (k : ℕ) (z : Fin (k+1) → Bool) (p : Polynomial ℝ
   change (∑ i, ∑ j, F i j) = _
   linarith
 
-/-- §3.2，引理 1：插值节点 0,…,k 转成实数后仍然互不相同。 -/
+/-- §3.2，引理 3.1：插值节点 0,…,k 转成实数后仍然互不相同。 -/
 theorem nodes_injective (k : ℕ) :
     Function.Injective (fun i : Fin (k+1) => (i.val : ℝ)) := by
   intro i j hij
@@ -525,14 +525,14 @@ theorem nodes_injective (k : ℕ) :
   change (i.val : ℝ) = j.val at hij
   exact_mod_cast hij
 
-/-- §3.2，引理 1：次数不超过 k 的多项式次数小于节点数 k+1。 -/
+/-- §3.2，引理 3.1：次数不超过 k 的多项式次数小于节点数 k+1。 -/
 theorem degree_lt_nodes {k : ℕ} {p : Polynomial ℝ} (hdeg : p.natDegree ≤ k) :
     p.degree < ((Finset.univ : Finset (Fin (k+1))).card : WithBot ℕ) := by
   rw [Finset.card_univ, Fintype.card_fin]
   exact lt_of_le_of_lt (Polynomial.degree_le_of_natDegree_le hdeg)
     (by exact_mod_cast (Nat.lt_succ_self k))
 
-/-- §3.2，引理 1：存在唯一一个次数不超过 k 的实系数多项式，在各节点取给定符号。 -/
+/-- §3.2，引理 3.1：存在唯一一个次数不超过 k 的实系数多项式，在各节点取给定符号。 -/
 theorem interpolation_existsUnique (k : ℕ) (z : Fin (k+1) → Bool) :
     ∃! p : Polynomial ℝ, p.natDegree ≤ k ∧
       ∀ i : Fin (k+1), p.eval (i.val : ℝ) = (signZ (z i) : ℝ) := by
@@ -552,7 +552,7 @@ theorem interpolation_existsUnique (k : ℕ) (z : Fin (k+1) → Bool) :
   exact Polynomial.eq_of_degrees_lt_of_eval_index_eq Finset.univ hnodes
     (degree_lt_nodes hq) (degree_lt_nodes hdeg) (fun i _ => (hqe i).trans (heval i).symm)
 
-/-- §3.2，引理 1：非常符号配置的插值多项式的导数至少在一个节点非零。 -/
+/-- §3.2，引理 3.1：非常符号配置的插值多项式的导数至少在一个节点非零。 -/
 theorem exists_derivative_ne_zero (k : ℕ) (z : Fin (k+1) → Bool) (p : Polynomial ℝ)
     (hdeg : p.natDegree ≤ k) (hp : ∀ i : Fin (k+1), p.eval (i.val : ℝ) = (signZ (z i) : ℝ))
     (hn : ¬ ∃ b : Bool, ∀ i, z i = b) :
@@ -577,7 +577,7 @@ theorem exists_derivative_ne_zero (k : ℕ) (z : Fin (k+1) → Bool) (p : Polyno
     cases a <;> cases b <;> first | rfl | norm_num [signZ] at hab
   exact hs hh
 
-/-- §3.2，引理 1：平方和恒等式一旦成立，非常符号配置的 Λ 至少为 1/(k!)²。 -/
+/-- §3.2，引理 3.1：平方和恒等式一旦成立，非常符号配置的 Λ 至少为 1/(k!)²。 -/
 theorem lambda_gap_of_sos (k : ℕ) (z : Fin (k+1) → Bool) (p : Polynomial ℝ)
     (hdeg : p.natDegree ≤ k) (hp : ∀ i : Fin (k+1), p.eval (i.val : ℝ) = (signZ (z i) : ℝ))
     (hS : lambda k z = (1/4 : ℝ) * ∑ i : Fin (k+1),
@@ -597,7 +597,7 @@ theorem lambda_gap_of_sos (k : ℕ) (z : Fin (k+1) → Bool) (p : Polynomial ℝ
   rw [hS]
   exact mul_pos (by norm_num) (lt_of_lt_of_le hsingle hsum)
 
-/-- §3.4，命题 3：由命题 2 的逐对估计推出原式 Eformula 的 γ/8 总误差。 -/
+/-- §3.4，命题 3.5：由命题 3.4 的逐对估计推出原式 (3.12) 的 γ/8 总误差。 -/
 theorem energyFormula_of_pairEstimate {m : ℕ} (w : Fin m → ℕ)
     (hW : 0 < total w) (hγ : 0 ≤ gamma w) (hK : PairEstimate w) : EnergyFormula w := by
   intro s
@@ -643,7 +643,7 @@ theorem energyFormula_of_pairEstimate {m : ℕ} (w : Fin m → ℕ)
     2 * pairs (fun i j => x i * x j) by linarith]
   convert happrox using 2 <;> ring
 
-/-- §3.4，命题 3：由锁定、正的 γ 和式 Eformula 推出可划分与不可划分两侧的精确间隙。 -/
+/-- §3.4，命题 3.5：由锁定、正的 γ 和式 (3.12) 推出可划分与不可划分两侧的精确间隙。 -/
 theorem partitionGap {m : ℕ} (w : Fin m → ℕ) (hγ : 0 < gamma w)
     (hlock : Locking w) (hformula : EnergyFormula w) :
     (Partitions w → energyMin w ≤ theta w - delta w) ∧
@@ -670,7 +670,7 @@ theorem partitionGap {m : ℕ} (w : Fin m → ℕ) (hγ : 0 < gamma w)
     unfold theta delta
     nlinarith
 
-/-- §3.4，命题 3：给定命题 1、命题 2 与 γ>0，整数划分与原构造的能量具有两侧间隙。 -/
+/-- §3.4，命题 3.5：给定命题 3.2、命题 3.4 与 γ>0，整数划分与原构造的能量具有两侧间隙。 -/
 theorem partitionGap_of_pairEstimate {m : ℕ} (w : Fin m → ℕ) (hW : 0 < total w)
     (hγ : 0 < gamma w) (hlock : Locking w) (hK : PairEstimate w) :
     (Partitions w → energyMin w ≤ theta w - delta w) ∧

@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! §7. 新增的一维坐标采用 `Unit ⊕ ι` 编号。`Sum.inl ()` 是原文的第一坐标。 -/
+/-! §6.1. 新增的一维坐标采用 `Unit ⊕ ι` 编号。`Sum.inl ()` 是原文的第一坐标。 -/
 
 namespace RankOne.Forms
 
@@ -29,16 +29,16 @@ def formOne (H K : Mat ι) (a b : ι → ℝ) (Y : Mat ι) : ℝ :=
 def formTwo (H K : Mat ι) (a b : ι → ℝ) (X : Mat (Unit ⊕ ι)) : ℝ :=
   (augmented H a * X * augmented K b * Xᵀ).trace
 
-/-- §7，形式二的输入。对称的原矩阵加上相同的边向量后仍然对称。 -/
+/-- §6.1，形式二的输入。对称的原矩阵加上相同的边向量后仍然对称。 -/
 theorem augmented_symmetric (H : Mat ι) (a : ι → ℝ) (hH : Hᵀ = H) :
     (augmented H a)ᵀ = augmented H a := by
   simp [augmented, Matrix.fromBlocks_transpose, hH]
 
-/-- §7，固定向量。新增坐标的向量与自身的内积等于一。 -/
+/-- §6.1，固定向量。新增坐标的向量与自身的内积等于一。 -/
 theorem q_dot_q : (q (ι := ι)) ⬝ᵥ q = 1 := by
   simp [q, dotProduct, Fintype.sum_sum_type]
 
-/-- §7，从形式一到形式二。把正交矩阵补成固定第一坐标的正交矩阵。 -/
+/-- §6.1，从形式一到形式二。把正交矩阵补成固定第一坐标的正交矩阵。 -/
 theorem lift_feasible (Y : Mat ι) (hY : Yᵀ * Y = 1) :
     (liftY Y)ᵀ * liftY Y = 1 ∧ liftY Y *ᵥ q = q := by
   constructor
@@ -48,7 +48,7 @@ theorem lift_feasible (Y : Mat ι) (hY : Yᵀ * Y = 1) :
     | inl i => cases i; simp [liftY, q, Matrix.mulVec, dotProduct, Fintype.sum_sum_type]
     | inr i => simp [liftY, q, Matrix.mulVec, dotProduct, Fintype.sum_sum_type]
 
-/-- §7，从形式二到形式一。固定首列的正交性迫使首行其余分量为零。 -/
+/-- §6.1，从形式二到形式一。固定首列的正交性迫使首行其余分量为零。 -/
 theorem fixed_decomposition (X : Mat (Unit ⊕ ι)) (hX : Xᵀ * X = 1)
     (hfix : X *ᵥ q = q) : ∃ Y : Mat ι, Yᵀ * Y = 1 ∧ X = liftY Y := by
   have hcol (i : Unit ⊕ ι) : X i (Sum.inl ()) = q i := by
@@ -70,14 +70,14 @@ theorem fixed_decomposition (X : Mat (Unit ⊕ ι)) (hX : Xᵀ * X = 1)
     · cases j; simpa [liftY, q] using hcol (.inr i)
     · rfl
 
-/-- §7，分块迹计算。新增的一阶对角块给出一次双线性项。 -/
+/-- §6.1，分块迹计算。新增的一阶对角块给出一次双线性项。 -/
 theorem scalar_trace (a b : ι → ℝ) (Y : Mat ι) :
     ((col a)ᵀ * Y * col b).trace = a ⬝ᵥ (Y *ᵥ b) := by
   rw [Matrix.mul_assoc]
   simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.transpose_apply, col,
     Matrix.mulVec, dotProduct]
 
-/-- §7，分块迹计算。另一个对角块中的秩一项有相同的迹。 -/
+/-- §6.1，分块迹计算。另一个对角块中的秩一项有相同的迹。 -/
 theorem other_trace (a b : ι → ℝ) (Y : Mat ι) :
     (col a * (col b)ᵀ * Yᵀ).trace = a ⬝ᵥ (Y *ᵥ b) := by
   calc
@@ -86,19 +86,19 @@ theorem other_trace (a b : ι → ℝ) (Y : Mat ι) :
     _ = ((col a)ᵀ * (Y * col b)).trace := Matrix.trace_mul_comm _ _
     _ = _ := by simpa only [Matrix.mul_assoc] using scalar_trace a b Y
 
-/-- §7，分块迹计算。把增阶矩阵的对角元分为新增坐标和原坐标两组。 -/
+/-- §6.1，分块迹计算。把增阶矩阵的对角元分为新增坐标和原坐标两组。 -/
 theorem trace_blocks (A : Mat Unit) (B : Matrix Unit ι ℝ) (C : Matrix ι Unit ℝ) (D : Mat ι) :
     (Matrix.fromBlocks A B C D).trace = A.trace + D.trace := by
   simp [Matrix.trace, Matrix.diag, Fintype.sum_sum_type]
 
-/-- §7，目标值恒等式。两块的迹之和恰为原迹项加两倍双线性项。 -/
+/-- §6.1，目标值恒等式。两块的迹之和恰为原迹项加两倍双线性项。 -/
 theorem lift_objective (H K : Mat ι) (a b : ι → ℝ) (Y : Mat ι) :
     formTwo H K a b (liftY Y) = formOne H K a b Y := by
   simp [formTwo, formOne, liftY, augmented, Matrix.fromBlocks_transpose,
     Matrix.fromBlocks_multiply, trace_blocks, add_mul, Matrix.trace_add,
     scalar_trace, other_trace] <;> ring
 
-/-- §7，双向对应。两种优化问题的所有可行目标值组成同一个集合。 -/
+/-- §6.1，双向对应。两种优化问题的所有可行目标值组成同一个集合。 -/
 theorem feasible_values_eq (H K : Mat ι) (a b : ι → ℝ) :
     {r : ℝ | ∃ Y : Mat ι, Yᵀ * Y = 1 ∧ formOne H K a b Y = r} =
     {r : ℝ | ∃ X : Mat (Unit ⊕ ι), Xᵀ * X = 1 ∧ X *ᵥ q = q ∧ formTwo H K a b X = r} := by
@@ -111,19 +111,58 @@ theorem feasible_values_eq (H K : Mat ι) (a b : ι → ℝ) :
     obtain ⟨Y, hY, rfl⟩ := fixed_decomposition X hX hfix
     exact ⟨Y, hY, (lift_objective H K a b Y).symm.trans hr⟩
 
-/-- §7，实际取到的最小值。任一实数在形式一是最小值，当且仅当它在形式二是最小值。 -/
+/-- §6.1，实际取到的最小值。任一实数在形式一是最小值，当且仅当它在形式二是最小值。 -/
 theorem attained_minimum_iff (H K : Mat ι) (a b : ι → ℝ) (v : ℝ) :
     IsLeast {r : ℝ | ∃ Y : Mat ι, Yᵀ * Y = 1 ∧ formOne H K a b Y = r} v ↔
     IsLeast {r : ℝ | ∃ X : Mat (Unit ⊕ ι), Xᵀ * X = 1 ∧ X *ᵥ q = q ∧ formTwo H K a b X = r} v := by
   rw [feasible_values_eq H K a b]
 
-/-- §7，两种形式的最优值。对同一可行值集合取下确界，得到 opt₁ = opt₂。 -/
+/-- §6.1，两种形式的最优值。对同一可行值集合取下确界，得到 opt₁ = opt₂。 -/
 theorem opt_one_eq_opt_two (H K : Mat ι) (a b : ι → ℝ) :
     sInf {r : ℝ | ∃ Y : Mat ι, Yᵀ * Y = 1 ∧ formOne H K a b Y = r} =
     sInf {r : ℝ | ∃ X : Mat (Unit ⊕ ι), Xᵀ * X = 1 ∧ X *ᵥ q = q ∧ formTwo H K a b X = r} :=
   congrArg sInf (feasible_values_eq H K a b)
 
-/-- §1、§7，正交可行集的紧致性。每个分量属于闭区间 [-1,1]，正交等式给出闭子集。 -/
+/-- §6.1. For an orthogonal matrix, the first entry is one iff the first column
+is the first basis vector. -/
+theorem entry_one_iff_fixed (X : Mat (Unit ⊕ ι)) (hX : Xᵀ * X = 1) :
+    X (.inl ()) (.inl ()) = 1 ↔ X *ᵥ q = q := by
+  have hcol (i : Unit ⊕ ι) : (X *ᵥ q) i = X i (.inl ()) := by
+    simp [Matrix.mulVec, dotProduct, q, Fintype.sum_sum_type]
+  constructor
+  · intro h
+    have hsum : X (.inl ()) (.inl ()) ^ 2 + ∑ i : ι, X (.inr i) (.inl ()) ^ 2 = 1 := by
+      simpa [Matrix.mul_apply, Matrix.transpose_apply, Fintype.sum_sum_type, pow_two]
+        using congrFun (congrFun hX (.inl ())) (.inl ())
+    rw [h] at hsum
+    funext i
+    rw [hcol]
+    rcases i with i | i
+    · cases i
+      exact h
+    · have hi : X (.inr i) (.inl ()) ^ 2 ≤ ∑ j : ι, X (.inr j) (.inl ()) ^ 2 :=
+        Finset.single_le_sum (fun j _ => sq_nonneg (X (.inr j) (.inl ()))) (Finset.mem_univ i)
+      change X (.inr i) (.inl ()) = 0
+      nlinarith
+  · intro h
+    simpa only [hcol] using congrFun h (.inl ())
+
+/-- Corollary 1.2, (6.2). The bordered trace objective with the first entry fixed
+has the original minimum. -/
+theorem fixed_entry_minimum (H K : Mat ι) (a b : ι → ℝ) :
+    sInf {r : ℝ | ∃ X : Mat (Unit ⊕ ι), Xᵀ * X = 1 ∧
+      X (.inl ()) (.inl ()) = 1 ∧ formTwo H K a b X = r} =
+    sInf {r : ℝ | ∃ Y : Mat ι, Yᵀ * Y = 1 ∧ formOne H K a b Y = r} := by
+  rw [opt_one_eq_opt_two]
+  congr 1
+  ext r
+  constructor
+  · rintro ⟨X, hX, hfix, hr⟩
+    exact ⟨X, hX, (entry_one_iff_fixed X hX).mp hfix, hr⟩
+  · rintro ⟨X, hX, hfix, hr⟩
+    exact ⟨X, hX, (entry_one_iff_fixed X hX).mpr hfix, hr⟩
+
+/-- §1、§6.1，正交可行集的紧致性。每个分量属于闭区间 [-1,1]，正交等式给出闭子集。 -/
 theorem orthogonal_compact : IsCompact {Y : Mat ι | Yᵀ * Y = 1} := by
   classical
   let box : Set (Mat ι) :=
@@ -142,13 +181,13 @@ theorem orthogonal_compact : IsCompact {Y : Mat ι | Yᵀ * Y = 1} := by
   rw [hsum] at hle
   exact ⟨by nlinarith [sq_nonneg (Y i j + 1)], by nlinarith [sq_nonneg (Y i j - 1)]⟩
 
-/-- §1、§7，极值定理。实正交矩阵上的连续函数在可行点取到其下确界。 -/
+/-- §1、§6.1，极值定理。实正交矩阵上的连续函数在可行点取到其下确界。 -/
 theorem orthogonal_minimum (g : Mat ι → ℝ) (hg : Continuous g) :
     IsLeast (g '' {Y : Mat ι | Yᵀ * Y = 1}) (sInf (g '' {Y : Mat ι | Yᵀ * Y = 1})) := by
   have hne : ({Y : Mat ι | Yᵀ * Y = 1} : Set _).Nonempty := ⟨1, by simp⟩
   exact ((orthogonal_compact (ι := ι)).image hg).isLeast_sInf (hne.image g)
 
-/-- §1、§7，目标的连续性。两个迹项均是矩阵元素的多项式。 -/
+/-- §1、§6.1，目标的连续性。两个迹项均是矩阵元素的多项式。 -/
 theorem form_one_continuous (H K : Mat ι) (a b : ι → ℝ) :
     Continuous (formOne H K a b) := by
   have htr : Continuous (fun Y : Mat ι => (H * Y * K * Yᵀ).trace) :=
@@ -160,13 +199,13 @@ theorem form_one_continuous (H K : Mat ι) (a b : ι → ℝ) :
     simpa only [scalar_trace] using hbil
   exact htr.add (continuous_const.mul hdot)
 
-/-- §1、§7，形式一最小值存在。可行值集合的下确界由一个正交矩阵实现。 -/
+/-- §1、§6.1，形式一最小值存在。可行值集合的下确界由一个正交矩阵实现。 -/
 theorem form_one_attained (H K : Mat ι) (a b : ι → ℝ) :
     let S := {r : ℝ | ∃ Y : Mat ι, Yᵀ * Y = 1 ∧ formOne H K a b Y = r}
     IsLeast S (sInf S) :=
   orthogonal_minimum (formOne H K a b) (form_one_continuous H K a b)
 
-/-- §7，形式二最小值存在。两种形式相同的可行值集合拥有同一个可取到的最小值。 -/
+/-- §6.1，形式二最小值存在。两种形式相同的可行值集合拥有同一个可取到的最小值。 -/
 theorem form_two_attained (H K : Mat ι) (a b : ι → ℝ) :
     let S := {r : ℝ | ∃ X : Mat (Unit ⊕ ι), Xᵀ * X = 1 ∧ X *ᵥ q = q ∧ formTwo H K a b X = r}
     IsLeast S (sInf S) := by
@@ -185,6 +224,8 @@ theorem form_two_attained (H K : Mat ι) (a b : ι → ℝ) :
 #print axioms feasible_values_eq
 #print axioms attained_minimum_iff
 #print axioms opt_one_eq_opt_two
+#print axioms entry_one_iff_fixed
+#print axioms fixed_entry_minimum
 #print axioms orthogonal_compact
 #print axioms orthogonal_minimum
 #print axioms form_one_continuous

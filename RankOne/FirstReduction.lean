@@ -5,7 +5,7 @@ import RankOne.NearField
 namespace RankOne.FirstReduction
 open RankOne.Clusters
 
-/-- §3.4，命题 3。对每组 m≥2 的正整数，由原稿的点和阈值直接得到两个方向的能隙。 -/
+/-- §3.4，命题 3.5。对每组 m≥2 的正整数，由原稿的点和阈值直接得到两个方向的能隙。 -/
 theorem partition_gap {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i) :
     (Partitions w → energyMin w ≤ theta w - delta w) ∧
     (¬ Partitions w → theta w + delta w ≤ energyMin w) := by

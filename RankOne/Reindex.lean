@@ -1,7 +1,7 @@
 import RankOne.Clusters
 import RankOne.MatrixBridge
 
-/-! §3 至 §5 的坐标对接。每个簇按原稿顺序连续编号，其内部再按 j 递增编号。 -/
+/-! §3 至 §4 的坐标对接。每个簇按原稿顺序连续编号，其内部再按 j 递增编号。 -/
 
 namespace RankOne.Reindex
 
@@ -96,7 +96,7 @@ theorem energy_flat {m : ℕ} (w : Fin m → ℕ) (s : Fin (flatN m) → Bool) :
         q, Clusters.charge, Clusters.signZ] <;> ring
   · simp [hab]
 
-/-- §2–5，簇编号产生的最小能量恰等于命题 5 中扁平点表的最小符号能量。 -/
+/-- §2–4，簇编号产生的最小能量恰等于命题 4.3 中扁平点表的最小符号能量。 -/
 theorem energyMin_eq_signOpt {m : ℕ} (w : Fin m → ℕ) :
     Clusters.energyMin w = MatrixBridge.signOpt (Bridge.coupling (flatU w) (flatT w)) := by
   classical

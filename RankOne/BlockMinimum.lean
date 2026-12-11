@@ -1,16 +1,16 @@
 import RankOne.MatrixBridge
 
-/-! §5，式 (5.2) 与附录 A 第五步中块问题最小值的存在性。 -/
+/-! §4，式 (4.12) 与附录 A 第 2 步末中块问题最小值的存在性。 -/
 noncomputable section
 open scoped BigOperators
 namespace RankOne.BlockMinimum
 open RankOne.Bridge RankOne.MatrixBridge
 
-/-- §5，式 (5.2)，以三阶正交模板代入的 Φ_T 块目标。 -/
+/-- §4，式 (4.12)，以三阶正交模板代入的 Ψ_T 块目标。 -/
 abbrev phiT {n : ℕ} (u t : Fin n → ℝ) (T : ℝ) :=
   blockObjective u t T (fun q : O3 => Template.v q.1) (fun q => Template.phi q.1)
 
-/-- §5，式 (5.2)。固定归约数据时，块目标是正交块元素的连续函数。 -/
+/-- §4，式 (4.12)。固定归约数据时，块目标是正交块元素的连续函数。 -/
 theorem objective_continuous {n : ℕ} (u t : Fin n → ℝ) (T : ℝ) :
     Continuous (phiT u t T) := by
   have he (i : Fin n) (a b : Fin 3) :
@@ -44,7 +44,7 @@ theorem objective_continuous {n : ℕ} (u t : Fin n → ℝ) (T : ℝ) :
       exact continuous_const
   exact ha.add (hb.div_const (2*T^2))
 
-/-- §5，命题 4，附录 A 第五步。块目标的下确界是所有可行目标值中的最小元素。 -/
+/-- §4.5，命题 4.2，附录 A 第 2 步末。块目标的下确界是所有可行目标值中的最小元素。 -/
 theorem blockOpt_isLeast {n : ℕ} (u t : Fin n → ℝ) (T : ℝ) :
     IsLeast (Set.range (phiT u t T)) (blockOpt u t T) := by
   letI : CompactSpace O3 := isCompact_iff_compactSpace.mp
@@ -53,7 +53,7 @@ theorem blockOpt_isLeast {n : ℕ} (u t : Fin n → ℝ) (T : ℝ) :
   have hn : (Set.range (phiT u t T)).Nonempty := ⟨_, Q₀, rfl⟩
   exact (isCompact_range (objective_continuous u t T)).isLeast_sInf hn
 
-/-- §5，命题 4：存在一组实际的三阶正交块，其目标值等于原式 min_Q Φ_T(Q)。 -/
+/-- §4.5，命题 4.2：存在一组实际的三阶正交块，其目标值等于原式 min_Q Ψ_T(Q)。 -/
 theorem blockOpt_attained {n : ℕ} (u t : Fin n → ℝ) (T : ℝ) :
     ∃ Q : Fin n → O3, blockObjective u t T (fun q : O3 => Template.v q.1)
       (fun q => Template.phi q.1) Q = blockOpt u t T :=

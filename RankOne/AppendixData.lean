@@ -13,10 +13,10 @@ def G (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3)
   Spectrum.a t u T (i,r) * ((AppendixBlock.pack Q).mulVec (Spectrum.b u)) (j,s) -
     ((AppendixBlock.pack Q).mulVec (Spectrum.b u)) (i,r) * Spectrum.a t u T (j,s)
 
-/-- §5，可行域类型。维数按块表示为 n×3。 -/
+/-- §4.1，可行域类型。维数按块表示为 n×3。 -/
 abbrev Feasible (n : ℕ) := {Y : Forms.Mat (Fin n × Fin 3) // Y.transpose * Y = 1}
 
-/-- §5，实际矩阵上的目标。 -/
+/-- §4.1，实际矩阵上的目标。 -/
 def objective (t u : Fin n → ℝ) (T : ℝ) (Y : Forms.Mat (Fin n × Fin 3)) : ℝ :=
   Forms.formOne (Spectrum.H t u T) (Spectrum.K t T) (Spectrum.a t u T) (Spectrum.b u) Y
 

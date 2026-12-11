@@ -1,6 +1,6 @@
 import RankOne.Points
 
-/-! §3.3，等距点的三个倒数矩及命题 2 使用的两个常数界。 -/
+/-! §3.3，等距点的三个倒数矩及命题 3.4 使用的两个常数界。 -/
 noncomputable section
 open scoped BigOperators Topology
 open Filter
@@ -117,7 +117,7 @@ theorem moment_formulas {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i
   simp only [hS, hV, hP]
   exact ⟨h1, h2, by linarith only [h3]⟩
 
-/-- §3.3，式 (gamma)。γ 的两级显式下界及第三、第二倒数矩之比的上界。 -/
+/-- §3.3，式 (3.10)。γ 的两级显式下界及第三、第二倒数矩之比的上界。 -/
 theorem gamma_bounds {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i) :
     ((((k m).factorial:ℝ)*(h w)^(k m)/(2:ℝ)^(k m+1))^2 * (((k m:ℝ)+1)/2)
       ≤ gamma w) ∧

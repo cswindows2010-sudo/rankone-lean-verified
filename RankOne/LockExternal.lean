@@ -1,6 +1,6 @@
 import RankOne.LockBounds
 
-/-! §3.2，命题 1：修复一簇时对外部能量的影响。 -/
+/-! §3.2，命题 3.2：修复一簇时对外部能量的影响。 -/
 noncomputable section
 open scoped BigOperators
 namespace RankOne.LockExternal
@@ -69,7 +69,7 @@ theorem cluster_mass {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0
     _ = (2*(w i:ℝ)*c w i^2)*(2:ℝ)^k m := by rw [← Finset.mul_sum, mass]
     _ = _ := by rw [pow_succ]; ring
 
-/-- §3.2，命题 1。跨簇能量只取决于无序簇对。 -/
+/-- §3.2，命题 3.2。跨簇能量只取决于无序簇对。 -/
 theorem cross_symm {m : ℕ} (w : Fin m → ℕ) (σ : Point m → Bool) (i l : Fin m) :
     cross w σ i l = cross w σ l i := by
   unfold cross
@@ -82,7 +82,7 @@ theorem cross_symm {m : ℕ} (w : Fin m → ℕ) (σ : Point m → Bool) (i l : 
   rw [show (t w (i,z)-t w (l,j))^2 = (t w (l,j)-t w (i,z))^2 by ring]
   ring
 
-/-- §3.2，命题 1。两次任意符号配置在单个跨簇对上的能量变化受原文常数控制。 -/
+/-- §3.2，命题 3.2。两次任意符号配置在单个跨簇对上的能量变化受原文常数控制。 -/
 theorem cross_change {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i)
     (σ σ' : Point m → Bool) (i l : Fin m) (hil : i ≠ l) :
     |cross w σ' i l - cross w σ i l| ≤ 2^(2*k m+5)*(w i:ℝ)*(w l:ℝ)*c w i^2 := by
@@ -140,7 +140,7 @@ theorem cross_change {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0
       rw [pow_add (2:ℝ) (2*k m) 5, Nat.mul_comm 2 (k m), pow_mul, pow_succ (2:ℝ) (k m)]
       field_simp [hcl.ne'] <;> ring
 
-/-- §3.2，命题 1。所有与第 i 簇相邻的无序簇对，每个其余簇只计一次。 -/
+/-- §3.2，命题 3.2。所有与第 i 簇相邻的无序簇对，每个其余簇只计一次。 -/
 theorem incident_le {m : ℕ} (i : Fin m) (f : Fin m → ℝ) (hf : ∀ j, 0 ≤ f j) :
     pairs (fun j l => if j = i then f l else if l = i then f j else 0) ≤ ∑ l, f l := by
   let A := fun j l : Fin m => if j = i then (if i < l then f l else 0) else 0
@@ -163,7 +163,7 @@ theorem incident_le {m : ℕ} (i : Fin m) (f : Fin m → ℝ) (hf : ∀ j, 0 ≤
     simpa using hf i
   · simp [h,not_lt_of_ge h.le]
 
-/-- §3.2，命题 1。只修复第 i 簇时，所有簇外能量合计的上升量至多是 2²ᵏ⁺⁵wᵢWcᵢ²。 -/
+/-- §3.2，命题 3.2。只修复第 i 簇时，所有簇外能量合计的上升量至多是 2²ᵏ⁺⁵wᵢWcᵢ²。 -/
 theorem external_repair_bound {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i)
     (σ : Point m → Bool) (i : Fin m) :
     (energy w (repair w σ i)-inEnergy w (repair w σ i) i)-(energy w σ-inEnergy w σ i) ≤
@@ -213,7 +213,7 @@ theorem external_repair_bound {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw :
     ((∑ l, inEnergy w σ l)+pairs (cross w σ)-inEnergy w σ i) ≤ _
   linarith
 
-/-- §3.2，命题 1。在原始整数划分输入上，每个全局最优符号配置都在每个簇锁定。 -/
+/-- §3.2，命题 3.2。在原始整数划分输入上，每个全局最优符号配置都在每个簇锁定。 -/
 theorem locking {m : ℕ} (w : Fin m → ℕ) (hm : 2 ≤ m) (hw : ∀ i, 0 < w i) : Locking w := by
   have hmW : m ≤ total w := by
     calc

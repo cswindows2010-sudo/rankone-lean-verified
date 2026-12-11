@@ -1,14 +1,14 @@
 import RankOne.KeyData
 import RankOne.Appendix
 
-/-! 附录 A 第一步。所有求和使用原矩阵的标量坐标，先分出迹项，再处理正交约束产生的二次余项。 -/
+/-! 附录 A 第 1 步 (a)。所有求和使用原矩阵的标量坐标，先分出迹项，再处理正交约束产生的二次余项。 -/
 namespace RankOne.AppendixKey
 noncomputable section
 open Matrix
 open scoped Matrix BigOperators
 
 variable {n : ℕ}
-/-- 附录 A 第一步 (1)(4)。具体的 H,K 给出主迹项及原文三项系数为 T、−T、1 的余迹。 -/
+/-- 附录 A 第 1 步 (a) (1)(4)。具体的 H,K 给出主迹项及原文三项系数为 T、−T、1 的余迹。 -/
 theorem objective_terms (t u : Fin n → ℝ) (T : ℝ) (V : M n) :
     AppendixError.objective t u T V =
     -(T^2)*trd (d t) (d t) V+traceRest t u T V+
@@ -24,14 +24,14 @@ theorem objective_terms (t u : Fin n → ℝ) (T : ℝ) (V : M n) :
   simp only [Spectrum.hDiag,Spectrum.kDiag,d,db,da]
   ring
 
-/-- 附录 A 第一步 (1)。块标量 D 与具体拼成的块正交矩阵 Q 可交换。 -/
+/-- 附录 A 第 1 步 (a) (1)。块标量 D 与具体拼成的块正交矩阵 Q 可交换。 -/
 theorem pack_comm (t : Fin n → ℝ) (Q : Fin n → MatrixBridge.O3) :
     AppendixBlock.pack Q * diagonal (d t) = diagonal (d t) * AppendixBlock.pack Q := by
   ext i j
   rw [Matrix.mul_diagonal,Matrix.diagonal_mul]
   by_cases h : i.1=j.1 <;> simp [d,AppendixBlock.pack,h,mul_comm]
 
-/-- 附录 A 第一步 (1)。在 Y=VQ 中，具体主迹差乘 −T² 恰等于 pen(V−I)。 -/
+/-- 附录 A 第 1 步 (a) (1)。在 Y=VQ 中，具体主迹差乘 −T² 恰等于 pen(V−I)。 -/
 theorem main_penalty (t : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3)
     (V : M n) (hV : Vᵀ*V=1) :
     -(T^2)*(trd (d t) (d t) (V*AppendixBlock.pack Q)-trd (d t) (d t) (AppendixBlock.pack Q)) =
@@ -66,19 +66,19 @@ theorem main_penalty (t : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O
   · simp [d,Matrix.sub_apply,Matrix.one_apply,hij]
     <;> ring
 
-/-- 附录 A 第一步 (2)。正交约束诱导的精确恒等式 R+Rᵀ=−RRᵀ。 -/
+/-- 附录 A 第 1 步 (a) (2)。正交约束诱导的精确恒等式 R+Rᵀ=−RRᵀ。 -/
 theorem tangent_identity (V : M n) (hV : Vᵀ*V=1) :
     (V-1)+(V-1)ᵀ = -((V-1)*(V-1)ᵀ) := by
   have hr := Matrix.mul_eq_one_comm.mp hV
   simp only [Matrix.transpose_sub,Matrix.transpose_one,sub_mul,mul_sub,one_mul,mul_one,hr]
   abel
 
-/-- 附录 A 第一步 (2)。aᵀRc 的标量展开。 -/
+/-- 附录 A 第 1 步 (a) (2)。aᵀRc 的标量展开。 -/
 theorem bilinear_entries (a c : I n → ℝ) (R : M n) :
     a ⬝ᵥ (R *ᵥ c) = ∑ i, ∑ j, a i*R i j*c j := by
   simp [Matrix.mulVec,dotProduct,Finset.mul_sum,mul_assoc]
 
-/-- 附录 A 第一步 (2)。一次变化等于反对称梯度的内积减去正交性引入的二次项。 -/
+/-- 附录 A 第 1 步 (a) (2)。一次变化等于反对称梯度的内积减去正交性引入的二次项。 -/
 theorem linear_identity (a c : I n → ℝ) (V : M n) (hV : Vᵀ*V=1) :
     2*(a ⬝ᵥ ((V-1) *ᵥ c)) =
       inner (fun i j => a i*c j-c i*a j) (V-1) - a ⬝ᵥ (((V-1)*(V-1)ᵀ) *ᵥ c) := by
@@ -96,7 +96,7 @@ theorem linear_identity (a c : I n → ℝ) (V : M n) (hV : Vᵀ*V=1) :
   have h := congrArg (fun x : ℝ => x*(a i*c j)) (point i j)
   nlinarith only [h]
 
-/-- 附录 A 第一步 (3)。非对角块按 S 配方，对角块的梯度留在余项中。 -/
+/-- 附录 A 第 1 步 (a) (3)。非对角块按 S 配方，对角块的梯度留在余项中。 -/
 theorem square_identity (t u : Fin n → ℝ) (T : ℝ) (hT : T ≠ 0)
     (ht : Function.Injective t) (Q : Fin n → MatrixBridge.O3) (R : M n) :
     pen t T (R - S t u T Q) + innerDiag (grad t u T Q) R =
@@ -150,7 +150,7 @@ theorem key_identity (t u : Fin n → ℝ) (T : ℝ) (hT : T ≠ 0)
   change -(T^2)*(trd (d t) (d t) (V*Q')-trd (d t) (d t) Q')=pen t T R at hm
   linarith only [hl,hm,hs]
 
-/-- 附录 A 第一步 (4)。将三个迹差、对角内积及二次余项的精确范数上界合成 L⁴T 上界。 -/
+/-- 附录 A 第 1 步 (a) (4)。将三个迹差、对角内积及二次余项的精确范数上界合成 L⁴T 上界。 -/
 theorem omega_bound_of_terms (t u : Fin n → ℝ) (L T : ℝ) (hL : 16 ≤ L) (hT : L^20 ≤ T)
     (Q : Fin n → MatrixBridge.O3) (V : M n)
     (hg : |innerDiag (grad t u T Q) (V-1)| ≤ 4*L^3*frob (diagPart (V-1)))

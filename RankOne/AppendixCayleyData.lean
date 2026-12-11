@@ -1,7 +1,7 @@
 import RankOne.CayleyBounds
 import RankOne.AppendixData
 
-/-! 附录 A 第三步中的实际斜对称扰动与可行上界。 -/
+/-! 附录 A 第 1 步 (c)中的实际斜对称扰动与可行上界。 -/
 namespace RankOne.AppendixCayley
 
 open Matrix
@@ -25,7 +25,7 @@ theorem step_skew (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3
     simp only [Matrix.transpose_apply,Matrix.neg_apply,step,if_neg h,if_neg (Ne.symm h),AppendixError.G,hs]
     <;> ring
 
-/-- 附录 A 第三步。粗略条目界给出整个方阵的 Frobenius 范数界。 -/
+/-- 附录 A 第 1 步 (c)。粗略条目界给出整个方阵的 Frobenius 范数界。 -/
 private theorem norm_of_entries {ι : Type*} [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι ℝ) (b : ℝ) (hb : 0 ≤ b) (h : ∀ i j, |A i j| ≤ b) :
     ‖A‖ ≤ (Fintype.card ι : ℝ) * b := by
@@ -37,7 +37,7 @@ private theorem norm_of_entries {ι : Type*} [Fintype ι] [DecidableEq ι]
         simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) (h i j) 2
     _ = _ := by simp [nsmul_eq_mul] <;> ring
 
-/-- 附录 A 第一、三步。实际线性系数 a 和旋转后的 Qb 的每个坐标绝对值都不超过 L。 -/
+/-- 附录 A 第 1 步 (a)、(c)。实际线性系数 a 和旋转后的 Qb 的每个坐标绝对值都不超过 L。 -/
 theorem coefficient_bounds (t u : Fin n → ℝ) (L T : ℝ) (Q : Fin n → MatrixBridge.O3)
     (hL : 16 ≤ L) (hn : 3*(n:ℝ) ≤ L) (hT : L^20 ≤ T)
     (hu : ∀ i, 0 ≤ u i) (huL : ∀ i, u i ≤ L)
@@ -94,7 +94,7 @@ theorem coefficient_bounds (t u : Fin n → ℝ) (L T : ℝ) (Q : Fin n → Matr
     exact (mul_le_mul_of_nonneg_right hentry (hu i)).trans (by simpa using huL i)
   exact ⟨ha,hb⟩
 
-/-- 附录 A 第三步。按每个块的首向量估计，数据界保证 ‖S‖F≤L⁶/T²。 -/
+/-- 附录 A 第 1 步 (c)。按每个块的首向量估计，数据界保证 ‖S‖F≤L⁶/T²。 -/
 theorem step_norm (t u : Fin n → ℝ) (L T : ℝ) (Q : Fin n → MatrixBridge.O3)
     (hL : 16 ≤ L) (hn : 3*(n:ℝ) ≤ L) (hT : L^20 ≤ T)
     (hu : ∀ i, 0 ≤ u i) (huL : ∀ i, u i ≤ L)
@@ -139,7 +139,7 @@ theorem step_norm (t u : Fin n → ℝ) (L T : ℝ) (Q : Fin n → MatrixBridge.
     _ ≤ L*(L^5/T^2) := mul_le_mul_of_nonneg_right hcard (by positivity)
     _ = _ := by ring
 
-/-- 附录 A 第三步。将实际数据产生的 Cayley 矩阵作用到块正交点，获得可行矩阵。 -/
+/-- 附录 A 第 1 步 (c)。将实际数据产生的 Cayley 矩阵作用到块正交点，获得可行矩阵。 -/
 def candidate (t u : Fin n → ℝ) (T : ℝ) (Q : Fin n → MatrixBridge.O3) : AppendixError.Feasible n := by
   let S := step t u T Q
   have hS : Sᵀ = -S := step_skew t u T Q
